@@ -31,3 +31,18 @@ await page.pdf({
 await browser.close()
 execFileSync("pdfunite", [tmp + "cover.pdf", tmp + "body.pdf", out])
 console.log("wrote", out)
+
+// Page images for the on-site viewer (src/components/PdfPagePreview.tsx).
+const pagesDir = path.resolve(here, "../../static/books/shipping-with-claude-pages")
+execFileSync("python3", ["-I", "-c", `
+import sys, glob, os, subprocess, tempfile
+from PIL import Image
+pdf, out = sys.argv[1], sys.argv[2]
+os.makedirs(out, exist_ok=True)
+with tempfile.TemporaryDirectory() as t:
+    subprocess.run(["pdftoppm", "-r", "120", "-png", pdf, os.path.join(t, "p")], check=True, stderr=subprocess.DEVNULL)
+    for i, f in enumerate(sorted(glob.glob(os.path.join(t, "p-*.png"))), 1):
+        im = Image.open(f).convert("RGB"); im.thumbnail((900, 2000))
+        im.save(os.path.join(out, f"page-{i:02d}.webp"), "WEBP", quality=78, method=6)
+`, out, pagesDir])
+console.log("wrote page images to", pagesDir)

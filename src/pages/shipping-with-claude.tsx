@@ -4,6 +4,7 @@ import { HeadFC } from "gatsby"
 import { jsx } from "theme-ui"
 import Layout from "@lekoarts/gatsby-theme-minimal-blog/src/components/layout"
 import Seo from "@lekoarts/gatsby-theme-minimal-blog/src/components/seo"
+import PdfPagePreview from "../components/PdfPagePreview"
 import { Page, Title, Section, Prose, TextLink, ed } from "../components/world-model/pages-systems-stack-now/editorial"
 
 const PDF_URL = "/books/shipping-with-claude-practical-guide.pdf"
@@ -21,16 +22,16 @@ const ShippingWithClaudePage = () => (
         <Prose>
           <p>
             The short version is in the <TextLink to="/shipping-with-claude-practical-guide/">companion post</TextLink>.
-            Read the full guide below, or <TextLink href={PDF_URL}>open it in a new tab</TextLink> if your browser can't render it
-            inline. <a href={PDF_URL} download sx={{ color: ed.clay, textDecoration: `none` }}>Download the PDF</a> (about 480 KB).
+            Flip through every page below (swipe, or use the arrow keys), or <TextLink href={PDF_URL}>open the PDF in a new tab</TextLink>. <a href={PDF_URL} download sx={{ color: ed.clay, textDecoration: `none` }}>Download the PDF</a> (about 480 KB).
           </p>
         </Prose>
       </Section>
       <Section>
-        <iframe
-          src={PDF_URL}
+        <PdfPagePreview
+          base="/books/shipping-with-claude-pages"
+          pages={23}
           title="Shipping with Claude: A Practical Guide"
-          sx={{ display: `block`, width: `100%`, height: [`70vh`, `80vh`, `85vh`], border: `1px solid ${ed.hairline}`, borderRadius: `2px` }}
+          pdfUrl={PDF_URL}
         />
       </Section>
     </Page>
