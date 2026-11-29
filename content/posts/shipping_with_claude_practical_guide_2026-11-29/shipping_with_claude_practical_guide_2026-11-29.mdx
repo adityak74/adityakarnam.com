@@ -115,7 +115,7 @@ A second opinion is input, not instruction. The places where two models disagree
 
 Opening a PR starts a second review cycle. CI and other automated flows run and can surface new issues. Third-party code reviewers leave comments, and those can lead to more fixes.
 
-I hand this part to a steward, using Claude Code's `/ship` or steward flow. It waits until every review is in, fixes what should be fixed, answers what should not with reasoning (often by pointing to an ADR), reruns verification, and keeps going until the PR is approved. Then it tells me it is done and ready to go, and **I merge it myself**. Agents carry the work. The release decision stays with a person.
+I hand this part to a steward, using [Claude Ship](https://claude.com/resources/articles/introducing-claude-ship): the [`/ship` and `/steward` commands](https://code.claude.com/docs/en/ship-command) in Claude Code. `/ship` pushes the branch, opens the PR, and reviews it. `/steward` picks up a PR that is already open. Either way, the steward waits until every review is in, fixes what should be fixed, answers what should not with reasoning (often by pointing to an ADR), reruns verification, and keeps going until the PR is approved. Then it tells me it is done and ready to go, and **I merge it myself**. Agents carry the work. The release decision stays with a person.
 
 ## After merge: verify where it runs
 
@@ -142,6 +142,7 @@ The full guide goes deeper on each step, with templates for research comparisons
 
 - [Claude Code](https://code.claude.com/docs/en/overview), with [skills](https://code.claude.com/docs/en/skills), [subagents](https://code.claude.com/docs/en/subagents), and [plugins](https://code.claude.com/docs/en/plugins/overview)
 - [Claude Code security reviews](https://support.claude.com/en/articles/11932705-automated-security-reviews-in-claude-code) and the [security review GitHub Action](https://github.com/anthropics/claude-code-security-review)
+- [Claude Ship](https://claude.com/resources/articles/introducing-claude-ship), with the [`/ship` and `/steward` commands](https://code.claude.com/docs/en/ship-command) for PR stewardship
 - [Codex plugin for Claude Code](https://github.com/openai/codex-plugin-cc) and [Codex](https://openai.com/codex/)
 - [herdr](https://github.com/ogulcancelik/herdr), a terminal multiplexer for coding agents
 - [Claude-Mem](https://github.com/thedotmack/claude-mem), persistent memory for Claude Code

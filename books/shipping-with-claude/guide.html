@@ -506,7 +506,7 @@ theorem no_scope_escalation (u : User) (r : Resource) (a : Action) :
   <p>Once the PR is open, CI and the other automated flows run, and they can surface new issues. Third-party code reviewers, both automated and human, leave comments. Each of those can lead to more fixes. This is a lot of waiting and context switching, and it is exactly the kind of work an agent is good at.</p>
 
   <h3>The steward's job</h3>
-  <p>I hand the PR to a stewardship workflow, using Claude Code's <code>/ship</code> or steward flow. The steward:</p>
+  <p>I hand the PR to a stewardship workflow, using <a href="https://claude.com/resources/articles/introducing-claude-ship">Claude Ship</a>: the <a href="https://code.claude.com/docs/en/ship-command"><code>/ship</code> and <code>/steward</code> commands</a> in Claude Code. <code>/ship</code> pushes the branch, opens the PR, and reviews it; <code>/steward</code> picks up a PR that is already open. The steward:</p>
   <ul>
     <li>Watches CI and fixes failures that come from the change.</li>
     <li>Waits until every review has been heard, then reads each comment.</li>
@@ -640,6 +640,7 @@ Environment: test   Build: &lt;sha&gt;   Run: 2026-11-20 14:05 UTC
     <tr><td>Plugins</td><td>Bundled skills, agents, hooks, MCP</td><td><a href="https://code.claude.com/docs/en/plugins/overview">Claude Code plugins</a></td></tr>
     <tr><td>Artifacts</td><td>Research, design docs, RFC-style review</td><td><a href="https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them">Claude artifacts</a></td></tr>
     <tr><td>Security review</td><td>Regular security sweeps</td><td><a href="https://support.claude.com/en/articles/11932705-automated-security-reviews-in-claude-code">/security-review</a> · <a href="https://github.com/anthropics/claude-code-security-review">GitHub Action</a></td></tr>
+    <tr><td>Claude Ship</td><td>PR stewardship to approval</td><td><a href="https://claude.com/resources/articles/introducing-claude-ship">Introducing Claude Ship</a> · <a href="https://code.claude.com/docs/en/ship-command">/ship and /steward</a></td></tr>
     <tr><td>Codex plugin</td><td>Second-opinion review from Claude Code</td><td><a href="https://github.com/openai/codex-plugin-cc">codex-plugin-cc</a> · <a href="https://openai.com/codex/">Codex</a></td></tr>
     <tr><td>herdr</td><td>One view of every agent session</td><td><a href="https://github.com/ogulcancelik/herdr">herdr</a></td></tr>
     <tr><td>Claude-Mem</td><td>Persistent memory across sessions</td><td><a href="https://github.com/thedotmack/claude-mem">claude-mem</a></td></tr>
@@ -650,7 +651,7 @@ Environment: test   Build: &lt;sha&gt;   Run: 2026-11-20 14:05 UTC
   <p>The companion article and an online copy of this guide are at <a href="https://adityakarnam.com/shipping-with-claude-practical-guide/">adityakarnam.com/shipping-with-claude-practical-guide</a>.</p>
   <div class="end">
     <p><strong>Shipping with Claude: A Practical Guide.</strong> First edition, November 2026. By Aditya Karnam. Free to read and share. More writing at <a href="https://adityakarnam.com">adityakarnam.com</a> and code at <a href="https://github.com/adityak74">github.com/adityak74</a>.</p>
-    <p>Tool names (Claude Code, Codex and its Claude Code plugin, herdr, Claude-Mem, Lean) describe roles in this workflow as I use them today. Product names belong to their respective owners. This guide is independent and not affiliated with or endorsed by any of them.</p>
+    <p>Tool names (Claude Code, Claude Ship, Codex and its Claude Code plugin, herdr, Claude-Mem, Lean) describe roles in this workflow as I use them today. Product names belong to their respective owners. This guide is independent and not affiliated with or endorsed by any of them.</p>
   </div>
 </section>
 
