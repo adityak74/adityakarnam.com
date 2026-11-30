@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shipping with Claude: A Practical Guide</title>
+<meta name="author" content="Aditya Karnam">
+<meta name="description" content="A practical guide to building and releasing software with Claude: research in artifacts, goal-driven agents, ADRs, layered verification, PR stewardship, and a security cadence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+  @page { size: Letter; margin: 0.85in 0.9in 0.9in 0.9in; }
+  @page :first { margin: 0; }
+  :root {
+    --paper: #FAF9F6; --ink: #141413; --secondary: #5E5D59; --hair: #E3E0D8;
+    --panel: #F3F1EB; --clay: #C2522D; --blue: #2F5D8C; --sage: #5F7D63;
+    --serif: Fraunces, "Source Serif 4", Georgia, serif;
+    --sans: Inter, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", "IBM Plex Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; color: var(--ink); }
+  body { font-family: var(--sans); font-size: 10.3pt; line-height: 1.55; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* Cover */
+  .cover { height: 11in; width: 8.5in; background: var(--ink); color: var(--paper); padding: 1.1in 0.95in; display: flex; flex-direction: column; page-break-after: always; position: relative; overflow: hidden; }
+  .cover .eyebrow { font-family: var(--mono); font-size: 9pt; letter-spacing: .12em; text-transform: uppercase; color: #D9A48F; }
+  .cover h1 { font-family: var(--serif); font-weight: 600; font-size: 46pt; line-height: 1.04; margin: .35in 0 .2in; letter-spacing: -0.01em; }
+  .cover .sub { font-size: 14pt; line-height: 1.45; color: #CFCBC1; max-width: 5.6in; }
+  .cover .loop { margin-top: auto; }
+  .cover .byline { font-family: var(--mono); font-size: 9pt; color: #A8A49A; margin-top: .35in; display: flex; justify-content: space-between; }
+  .cover .bar { position: absolute; left: 0; top: 0; width: .22in; height: 100%; background: var(--clay); }
+
+  /* Headings */
+  h2.chapter { font-family: var(--serif); font-weight: 600; font-size: 24pt; line-height: 1.15; margin: 0 0 .12in; letter-spacing: -0.005em; page-break-before: always; padding-top: .05in; }
+  .num { display: block; font-family: var(--mono); font-size: 8.5pt; letter-spacing: .12em; text-transform: uppercase; color: var(--clay); margin-bottom: .1in; }
+  .lede { font-size: 12.5pt; line-height: 1.5; color: var(--secondary); margin: 0 0 .2in; }
+  h3 { font-family: var(--serif); font-weight: 600; font-size: 13.5pt; margin: .2in 0 .05in; page-break-after: avoid; }
+  h4 { font-family: var(--sans); font-weight: 600; font-size: 10.5pt; margin: .18in 0 .04in; page-break-after: avoid; }
+  p { margin: 0 0 .11in; orphans: 3; widows: 3; }
+  ul, ol { margin: 0 0 .12in; padding-left: .24in; }
+  li { margin: 0 0 .05in; }
+  strong { font-weight: 600; }
+  code { font-family: var(--mono); font-size: 8.8pt; background: var(--panel); padding: 1px 4px; border-radius: 2px; }
+  pre { font-family: var(--mono); font-size: 8.4pt; line-height: 1.5; background: var(--panel); border: 1px solid var(--hair); border-left: 3px solid var(--blue); padding: .12in .16in; margin: .08in 0 .16in; white-space: pre-wrap; page-break-inside: avoid; }
+  pre code { background: none; padding: 0; font-size: inherit; }
+
+  a { color: var(--blue); text-decoration: none; border-bottom: 1px solid #C9D6E3; }
+  .cover a, .toc a { border: 0; color: inherit; }
+  .callout { border: 1px solid var(--hair); background: var(--panel); padding: .14in .18in; margin: .14in 0 .18in; page-break-inside: avoid; border-radius: 2px; }
+  .callout .label { font-family: var(--mono); font-size: 8pt; letter-spacing: .1em; text-transform: uppercase; color: var(--clay); display: block; margin-bottom: .04in; }
+  .callout.blue .label { color: var(--blue); }
+  .callout.sage .label { color: var(--sage); }
+  .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+
+  .pull { font-family: var(--serif); font-size: 15pt; line-height: 1.35; border-left: 3px solid var(--clay); padding: .02in 0 .02in .2in; margin: .2in 0 .22in; color: var(--ink); page-break-inside: avoid; }
+
+  table { width: 100%; border-collapse: collapse; margin: .1in 0 .2in; font-size: 9.4pt; page-break-inside: avoid; }
+  th { text-align: left; font-weight: 600; font-family: var(--mono); font-size: 7.8pt; letter-spacing: .06em; text-transform: uppercase; color: var(--secondary); border-bottom: 1.5px solid var(--ink); padding: .05in .08in; }
+  td { border-bottom: 1px solid var(--hair); padding: .07in .08in; vertical-align: top; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+
+  figure { margin: .14in 0 .22in; page-break-inside: avoid; }
+  figcaption { font-size: 8.8pt; color: var(--secondary); margin-top: .06in; }
+
+  /* Contents */
+  .toc { list-style: none; padding: 0; margin: .2in 0 0; }
+  .toc li { display: flex; align-items: baseline; border-bottom: 1px solid var(--hair); padding: .085in 0; margin: 0; }
+  .toc .n { font-family: var(--mono); font-size: 8.5pt; color: var(--clay); width: .45in; flex: none; }
+  .toc .t { font-family: var(--serif); font-size: 12pt; flex: 1; }
+  .toc .d { font-size: 9pt; color: var(--secondary); text-align: right; max-width: 3.1in; }
+
+  .check { list-style: none; padding-left: 0; }
+  .check li { padding-left: .26in; position: relative; }
+  .check li::before { content: ""; position: absolute; left: 0; top: .045in; width: .11in; height: .11in; border: 1.3px solid var(--ink); border-radius: 1px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: .18in; }
+  .two .callout { margin: 0; }
+  .small { font-size: 9pt; color: var(--secondary); }
+  .end { margin-top: .4in; padding-top: .14in; border-top: 1px solid var(--hair); font-size: 9pt; color: var(--secondary); }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="cover">
+  <div class="bar"></div>
+  <span class="eyebrow">Practical guide · First edition · November 2026</span>
+  <h1>Shipping with Claude</h1>
+  <p class="sub">A practical guide to building and releasing software with confidence: research, design, goals, verification, security, and closing the loop.</p>
+  <svg class="loop" viewBox="0 0 640 300" width="100%" role="img" aria-label="The release loop: research, design, goals, build, verify, review, ship, test, report.">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C2522D"/></marker>
+    </defs>
+    <ellipse cx="320" cy="150" rx="270" ry="112" fill="none" stroke="#3A3935" stroke-width="1.2" stroke-dasharray="3 5"/>
+    <g font-family="JetBrains Mono, monospace" font-size="11" fill="#FAF9F6" text-anchor="middle">
+      <g><circle cx="320" cy="38" r="5" fill="#C2522D"/><text x="320" y="24">RESEARCH</text></g>
+      <g><circle cx="500" cy="62" r="5" fill="#C2522D"/><text x="540" y="52">DESIGN + ADRs</text></g>
+      <g><circle cx="590" cy="150" r="5" fill="#C2522D"/><text x="590" y="178">GOALS</text></g>
+      <g><circle cx="500" cy="238" r="5" fill="#C2522D"/><text x="530" y="268">BUILD</text></g>
+      <g><circle cx="320" cy="262" r="5" fill="#C2522D"/><text x="320" y="290">VERIFY</text></g>
+      <g><circle cx="140" cy="238" r="5" fill="#C2522D"/><text x="110" y="268">REVIEW + SHIP</text></g>
+      <g><circle cx="50" cy="150" r="5" fill="#C2522D"/><text x="50" y="178">TEST ENV</text></g>
+      <g><circle cx="140" cy="62" r="5" fill="#C2522D"/><text x="100" y="52">REPORT</text></g>
+    </g>
+    <text x="320" y="146" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="22" fill="#FAF9F6">close the loop</text>
+    <text x="320" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#A8A49A">every change ends released, verified, and recorded</text>
+  </svg>
+  <div class="byline"><span>Aditya Karnam</span><span>adityakarnam.com</span></div>
+</section>
+
+<!-- ============ CONTENTS ============ -->
+<section>
+  <span class="num">Contents</span>
+  <h2 class="chapter" style="page-break-before:avoid">What is inside</h2>
+  <p class="lede">Twelve short chapters, ordered the way a change actually moves from an idea to a released, verified system.</p>
+  <ul class="toc">
+    <li><span class="n">01</span><span class="t">Why this guide</span><span class="d">The loop, and where the time really goes</span></li>
+    <li><span class="n">02</span><span class="t">Organize your workspace</span><span class="d">Sessions, specialized agents, skills, memory</span></li>
+    <li><span class="n">03</span><span class="t">Research first, in artifacts</span><span class="d">Domain experts, evidence, script it first</span></li>
+    <li><span class="n">04</span><span class="t">The system design doc</span><span class="d">Complexity, scale, reliability, security</span></li>
+    <li><span class="n">05</span><span class="t">Give agents goals, not just tasks</span><span class="d">The single biggest lesson</span></li>
+    <li><span class="n">06</span><span class="t">Record decisions as ADRs</span><span class="d">Including the ones where you overrule the agent</span></li>
+    <li><span class="n">07</span><span class="t">Implement in a plan-first loop</span><span class="d">Small slices against a written plan</span></li>
+    <li><span class="n">08</span><span class="t">Verification is the bottleneck</span><span class="d">Tests, adversarial agents, proofs, attack scripts</span></li>
+    <li><span class="n">09</span><span class="t">The second-opinion loop</span><span class="d">Claude reviews, Codex reviews, Claude fixes</span></li>
+    <li><span class="n">10</span><span class="t">Pull request stewardship</span><span class="d">CI, reviewers, approval, a human merge</span></li>
+    <li><span class="n">11</span><span class="t">After merge: test environments</span><span class="d">Verify where it runs, report where it is tracked</span></li>
+    <li><span class="n">12</span><span class="t">Security cadence and closing the loop</span><span class="d">Regular reviews, CI everywhere, always release</span></li>
+    <li><span class="n">A</span><span class="t">One-page checklist</span><span class="d">Print it, pin it</span></li>
+    <li><span class="n">B</span><span class="t">Tools and further reading</span><span class="d">Links to every tool mentioned</span></li>
+  </ul>
+  <p class="small" style="margin-top:.3in">This guide reflects how I build and release software with Claude. Tools change quickly; the loop has stayed stable. Treat tool names as examples of a role in the workflow, and swap in whatever fills that role for you.</p>
+</section>
+
+<!-- ============ 01 ============ -->
+<section>
+  <h2 class="chapter"><span class="num">Chapter 01</span>Why this guide</h2>
+  <p class="lede">Writing code with an agent is the easy part now. Releasing that code with confidence is where the real work lives.</p>
+
+  <p>Over the last stretch of building software with Claude, the shape of my day has changed. I spend far less time typing implementation and far more time on three things: <strong>research</strong> before anything is built, <strong>verification</strong> after it is built, and <strong>decisions</strong> in between. The agents carry most of the execution. My job is to set direction, check the evidence, and decide.</p>
+
+  <p>This guide is the practical version of that workflow. It is written for engineers who already use an AI coding assistant and want to go from "it generated something that works on my machine" to "I shipped this, it is verified, and I can explain every decision behind it." It pays particular attention to four properties that tend to get lost when generation is fast:</p>
+
+  <ul>
+    <li><strong>Design complexity.</strong> Keeping the system as simple as the problem allows, and no simpler.</li>
+    <li><strong>Scalability.</strong> Knowing where the first bottleneck will be before it shows up in production.</li>
+    <li><strong>Reliability.</strong> Failing in known, recoverable ways.</li>
+    <li><strong>Security.</strong> Treating permissions, tokens, and untrusted input as first-class design concerns, then attacking them on purpose.</li>
+  </ul>
+
+  <h3>The loop in one sentence</h3>
+  <p>Research in artifacts until the approach is settled, write a system design doc, organize tasks around a goal, let Claude implement, verify adversarially with more than one model, steward the pull request to approval, merge it yourself, verify again in a test environment, and record the result. Then pick the next goal.</p>
+
+  <figure>
+    <svg viewBox="0 0 680 210" width="100%" role="img" aria-label="Release loop diagram">
+      <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5E5D59"/></marker></defs>
+      <g font-family="Inter, sans-serif" font-size="10.5" text-anchor="middle">
+        <g><rect x="4" y="20" width="118" height="54" rx="3" fill="#F3F1EB" stroke="#E3E0D8"/><text x="63" y="43" font-weight="600">Research</text><text x="63" y="59" fill="#5E5D59" font-size="9">artifacts, options</text></g>
+        <g><rect x="142" y="20" width="118" height="54" rx="3" fill="#F3F1EB" stroke="#E3E0D8"/><text x="201" y="43" font-weight="600">Design doc</text><text x="201" y="59" fill="#5E5D59" font-size="9">+ ADRs</text></g>
+        <g><rect x="280" y="20" width="118" height="54" rx="3" fill="#F3F1EB" stroke="#E3E0D8"/><text x="339" y="43" font-weight="600">Goals → tasks</text><text x="339" y="59" fill="#5E5D59" font-size="9">deadline, demo</text></g>
+        <g><rect x="418" y="20" width="118" height="54" rx="3" fill="#F3F1EB" stroke="#E3E0D8"/><text x="477" y="43" font-weight="600">Implement</text><text x="477" y="59" fill="#5E5D59" font-size="9">Claude, plan-first</text></g>
+        <g><rect x="556" y="20" width="118" height="54" rx="3" fill="#fff" stroke="#C2522D" stroke-width="1.4"/><text x="615" y="43" font-weight="600" fill="#C2522D">Verify</text><text x="615" y="59" fill="#5E5D59" font-size="9">adversarial, proofs</text></g>
+        <g><rect x="556" y="136" width="118" height="54" rx="3" fill="#fff" stroke="#C2522D" stroke-width="1.4"/><text x="615" y="159" font-weight="600" fill="#C2522D">Second opinion</text><text x="615" y="175" fill="#5E5D59" font-size="9">Codex review</text></g>
+        <g><rect x="418" y="136" width="118" height="54" rx="3" fill="#F3F1EB" stroke="#E3E0D8"/><text x="477" y="159" font-weight="600">PR + steward</text><text x="477" y="175" fill="#5E5D59" font-size="9">CI, reviewers</text></g>
+        <g><rect x="280" y="136" width="118" height="54" rx="3" fill="#2F5D8C" stroke="#2F5D8C"/><text x="339" y="159" font-weight="600" fill="#fff">Human merge</text><text x="339" y="175" fill="#DCE6F0" font-size="9">you decide</text></g>
+        <g><rect x="142" y="136" width="118" height="54" rx="3" fill="#F3F1EB" stroke="#E3E0D8"/><text x="201" y="159" font-weight="600">Test env</text><text x="201" y="175" fill="#5E5D59" font-size="9">verify where it runs</text></g>
+        <g><rect x="4" y="136" width="118" height="54" rx="3" fill="#F3F1EB" stroke="#E3E0D8"/><text x="63" y="159" font-weight="600">Report</text><text x="63" y="175" fill="#5E5D59" font-size="9">issue tracker</text></g>
+      </g>
+      <g stroke="#5E5D59" stroke-width="1.1" fill="none" marker-end="url(#a2)">
+        <path d="M122 47 H140"/><path d="M260 47 H278"/><path d="M398 47 H416"/><path d="M536 47 H554"/>
+        <path d="M615 74 V134"/>
+        <path d="M556 163 H538"/><path d="M418 163 H400"/><path d="M280 163 H262"/><path d="M142 163 H124"/>
+        <path d="M63 136 V76" stroke-dasharray="3 3"/>
+      </g>
+      <path d="M560 128 C 520 105, 520 95, 560 80" stroke="#C2522D" stroke-width="1.1" fill="none" stroke-dasharray="3 3" marker-end="url(#a2)"/>
+      <text x="508" y="108" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#C2522D">fix + re-verify</text>
+    </svg>
+    <figcaption>Figure 1. The release loop. The dashed red path is the inner loop: findings go back to Claude, which fixes them and reruns every verification step before anything moves forward. The dashed grey path is the outer loop: the report feeds the next goal.</figcaption>
+  </figure>
+
+  <h3>Where the time actually goes</h3>
+  <p>If you expect agents to make you faster at typing, you will be pleasantly surprised for a week and then frustrated. The real shift is that time moves to the two ends of the loop. Most of it goes into <strong>research</strong>: testing approaches, finding bottlenecks, weighing trade-offs. A large share goes into <strong>verification</strong>, which is now the bottleneck for releasing with confidence. Implementation, the part that used to dominate, is the shortest phase.</p>
+
+  <div class="pull">Generation is cheap. Confidence is not. Design your workflow around earning confidence.</div>
+</section>
+
+<!-- ============ 02 ============ -->
+<section>
+  <h2 class="chapter"><span class="num">Chapter 02</span>Organize your workspace</h2>
+  <p class="lede">An agent workflow is only as good as the structure around it: where sessions live, which agents do what, and what gets remembered.</p>
+
+  <h3>Sessions: one place to see every agent</h3>
+  <p>Once you run more than two agents at once, you need a way to see them. I use <a href="https://github.com/ogulcancelik/herdr"><strong>herdr</strong></a> to organize my agent sessions: which ones are running, which are waiting on me, and which project each belongs to. Any tool that gives you a single view of your agents works. What matters is that you can glance at the board and know where your attention is needed, instead of hunting through terminal tabs.</p>
+  <p>Projects also sit at different stages at the same time. One may be in research, another in verification, a third waiting on a pull request review. Keeping sessions grouped by project and stage stops context from bleeding between them.</p>
+
+  <h3>Specialized agents</h3>
+  <p>A general assistant can do everything, but a small set of <a href="https://code.claude.com/docs/en/subagents">specialized agents</a> does each job more consistently. Each one has a narrow brief, a defined output, and the tools it needs and nothing more. The roles I rely on:</p>
+  <table>
+    <tr><th>Agent</th><th>Brief</th><th>Output</th></tr>
+    <tr><td>Researcher</td><td>Explore approaches, read sources, prototype small spikes.</td><td>A research artifact with options, evidence, pros and cons.</td></tr>
+    <tr><td>Architect</td><td>Turn settled research into a design.</td><td>System design doc and draft ADRs.</td></tr>
+    <tr><td>Implementer</td><td>Build against the plan in small slices.</td><td>Commits with tests.</td></tr>
+    <tr><td>Adversarial reviewer</td><td>Break the change: edge cases, abuse, failure modes.</td><td>Ranked findings with reproduction steps.</td></tr>
+    <tr><td>Security reviewer</td><td>Look only at trust boundaries, auth, secrets, input handling.</td><td>Security findings and fixes.</td></tr>
+    <tr><td>Steward</td><td>Carry a pull request from open to approved.</td><td>An approved PR and a summary of what changed.</td></tr>
+  </table>
+
+  <h3>Skills: write the process down once</h3>
+  <p><a href="https://code.claude.com/docs/en/skills">Skills</a> are packaged instructions for a recurring kind of work: how this repository releases, how a blog post is structured, what a review checklist covers. The value is that you stop repeating yourself. If I explain something to an agent twice, it becomes a skill. Over time, skills become the operating manual for each project, and new sessions start already knowing the house rules.</p>
+  <p>The same applies outside code. My writing follows the same skill-based process: a brainstorming skill to explore an idea from several angles, a brief to fix the argument, and a writing skill that knows the voice and structure. The pattern is identical to software: explore, decide, then produce.</p>
+
+  <h3>Memory: two layers</h3>
+  <p>Agents forget between sessions unless you give them somewhere to remember. I use two layers:</p>
+  <ul>
+    <li><a href="https://github.com/thedotmack/claude-mem"><strong>Claude-Mem</strong></a> for my own memory and note keeping across projects: what was tried, what was decided, where each project stands.</li>
+    <li><strong>Claude's own Markdown notes.</strong> I let Claude keep its own memory files in the repository or project folder. It records conventions, gotchas, and things it learned the hard way, and reads them back next session.</li>
+  </ul>
+  <p>Because projects move through different stages, this memory is what lets a session pick up a project that has been idle for two weeks and continue in the right place, instead of rediscovering everything.</p>
+
+  <div class="callout blue"><span class="label">Practical setup</span>
+    <ul>
+      <li>One session view across all agents and projects.</li>
+      <li>Three to six specialized agents with narrow briefs.</li>
+      <li>A skill for anything you have explained twice.</li>
+      <li>A memory layer for you, and permission for the agent to keep its own.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section>
+  <h2 class="chapter"><span class="num">Chapter 03</span>Research first, in artifacts</h2>
+  <p class="lede">Most of my time goes into research. That is not overhead. It is the work that makes everything after it fast.</p>
+
+  <p>Before any implementation, I ask Claude to explore the problem space: what approaches exist, which ones fit the constraints, where each one will hit a wall. This is where agents are at their most valuable, because they can read, compare, and prototype several directions in the time it would take me to evaluate one.</p>
+
+  <h3>Why artifacts</h3>
+  <p>All of this work happens in <a href="https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"><strong>artifacts</strong></a>: documents and pages that live outside the chat. A chat transcript scrolls away; an artifact is something you can reopen, share, comment on, and revise. Research artifacts become the shared surface between me and the agents. When a session ends, the thinking does not disappear with it.</p>
+  <p>Useful research artifacts include:</p>
+  <ul>
+    <li><strong>Option comparisons.</strong> Two to four approaches side by side, with the same criteria applied to each.</li>
+    <li><strong>Bottleneck analyses.</strong> Where does this break first: CPU, memory, I/O, a third-party rate limit, a lock?</li>
+    <li><strong>Spike reports.</strong> A small prototype and what it proved or disproved.</li>
+    <li><strong>Risk registers.</strong> What could go wrong, how likely, how bad, and how we would know.</li>
+  </ul>
+
+  <h3>A comparison template</h3>
+<pre><code>Research: &lt;question&gt;
+Constraints: latency, cost, team size, data sensitivity, deadline
+
+| Criterion          | Option A | Option B | Option C |
+|--------------------|----------|----------|----------|
+| Complexity         |          |          |          |
+| First bottleneck   |          |          |          |
+| Failure mode       |          |          |          |
+| Security surface   |          |          |          |
+| Operational cost   |          |          |          |
+| Reversibility      |          |          |          |
+
+Evidence: links, benchmark numbers, spike results
+Recommendation + what would change it</code></pre>
+
+  <h3>Testing approaches, not just reading about them</h3>
+  <p>The best research artifacts include evidence that was produced, not only cited. Ask the agent to build a throwaway spike for each serious option and measure the thing you care about. A ten-minute benchmark settles arguments that a page of reasoning cannot.</p>
+
+  <h3>Ask Claude to be the domain expert</h3>
+  <p>A habit that shapes all of my planning: before deciding anything, I ask Claude to act as the domain expert for the problem, such as a database engineer, a payments architect, or a security researcher, and to behave like one. Then I ask: <em>"How would this person approach this problem?"</em></p>
+  <p>Even when I don't follow every detail of the answer, it points toward how someone with deep experience would think: what they would check first, what they would refuse to do, and which trade-offs they would worry about. That brings real engineering judgment into the task while complexity and design choices are still cheap to change.</p>
+<pre><code>Act as a senior &lt;domain&gt; engineer who has run this kind of system in production.
+Problem: &lt;one paragraph&gt;
+1. How would you approach it? What would you check first?
+2. What would you refuse to do, and why?
+3. Which judgments here are risky, and what evidence would settle each one?</code></pre>
+
+  <h3>Judgments with evidence, reviewed like an RFC</h3>
+  <p>The expert view helps me validate and make judgments, and every judgment is written down with its evidence: a benchmark, a spike result, a source. If the evidence changes later, I can go back and recalibrate instead of guessing why we chose what we did.</p>
+  <p>These artifacts work much like an RFC. I share them with the team, or with anyone whose opinion helps, collect comments, revise, and only then commit to a direction. The settled judgments later become ADRs (Chapter 06).</p>
+<table>
+    <tr><th>Judgment</th><th>Evidence</th><th>Revisit if</th></tr>
+    <tr><td>Postgres, not a document store</td><td>Spike: joins 4x simpler</td><td>Schema churns weekly</td></tr>
+    <tr><td>Batch writes every 2s</td><td>Bench: p95 40 ms at 3x load</td><td>Latency SLO tightens</td></tr>
+  </table>
+
+  <h3>Script it out first</h3>
+  <p>Before building anything, I write a very small script to try the idea: fifty lines that call the API, load a sample of real data, or reproduce the bottleneck I'm worried about. This is one of the best parts of working with AI. A throwaway script that used to take an afternoon now takes minutes, so several ideas can be tested before lunch and the results, not assumptions, decide the design.</p>
+
+  <div class="callout"><span class="label">When research is done</span>
+    <p>Research is settled when you can state the chosen approach, the main alternative you rejected, why, and what evidence would make you revisit it. If you cannot write those four lines, keep researching.</p>
+  </div>
+</section>
+
+<!-- ============ 04 ============ -->
+<section>
+  <h2 class="chapter"><span class="num">Chapter 04</span>The system design doc</h2>
+  <p class="lede">Once the research has settled, it is condensed into one final artifact: the system design doc. Implementation starts only after it exists.</p>
+
+  <p>The design doc is the contract between planning and building. It is what the implementing agent reads first, what reviewers check the code against, and what you return to when someone asks "why is it like this?" It does not need to be long. It needs to be specific.</p>
+
+  <h3>Sections that earn their place</h3>
+  <table>
+    <tr><th>Section</th><th>What it answers</th></tr>
+    <tr><td>Goal</td><td>What outcome this system delivers, and by when.</td></tr>
+    <tr><td>Non-goals</td><td>What it deliberately will not do. This is the main tool against complexity.</td></tr>
+    <tr><td>Architecture</td><td>Components, data flow, and the boundaries between them.</td></tr>
+    <tr><td>Scalability</td><td>Expected load, the first bottleneck, and how the design moves it.</td></tr>
+    <tr><td>Reliability</td><td>Failure modes, retries, idempotency, timeouts, what degrades gracefully.</td></tr>
+    <tr><td>Security</td><td>Trust boundaries, auth model, permissions, secrets, untrusted input.</td></tr>
+    <tr><td>Verification plan</td><td>How each property above will be checked, and by which agent or tool.</td></tr>
+    <tr><td>Decisions</td><td>Links to the ADRs for every significant choice.</td></tr>
+  </table>
+
+  <h3>Designing for the four properties</h3>
+  <h4>Complexity</h4>
+  <p>Agents tend to add. They will happily introduce a queue, a cache, and an abstraction layer for a problem that needs a function. Use non-goals aggressively, and ask the architect agent to justify every component by naming the requirement it serves.</p>
+  <h4>Scalability</h4>
+  <p>Do not design for a million users you do not have. Do identify the first thing that breaks at ten times today's load, and make sure the design can move that bottleneck without a rewrite.</p>
+  <h4>Reliability</h4>
+  <p>Write down how each external call fails and what happens next. Timeouts on everything. Idempotent writes where retries are possible. A clear answer for "what does the user see when this dependency is down?"</p>
+  <h4>Security</h4>
+  <p>Draw the trust boundaries explicitly. For each one, write who is allowed to cross it, how that is checked, and what an attacker on the wrong side would try. That last list becomes the input to your verification scripts in Chapter 08.</p>
+
+  <div class="callout sage"><span class="label">Rule of thumb</span>
+    <p>The verification plan is written in the design doc, before the code. If you cannot say how a property will be verified, the design is not finished.</p>
+  </div>
+</section>
+
+<!-- ============ 05 ============ -->
+<section>
+  <h2 class="chapter"><span class="num">Chapter 05</span>Give agents goals, not just tasks</h2>
+  <p class="lede">This is the single biggest lesson from my experience. Agents with a goal drive. Agents with only a task list drift.</p>
+
+  <p>When work is broken into tasks with no goal above them, an agent behaves like a very capable ticket processor. It finishes a task and asks what is next. If you ask "what should we do next?", it reads you the plan. It keeps rolling through whatever was pointed out, with no sense of which tasks matter and which can wait.</p>
+
+  <p>Give the same agent a goal, and the behavior changes. "I need this working end to end within two weeks." "I have a demo in three days and need to show this part." Now the agent can prioritize. It can tell you that two of the planned tasks are not needed for the demo, that one risky integration should be stubbed, and that the critical path runs through a piece you had not thought about. It starts to drive toward the outcome instead of waiting for the next instruction.</p>
+
+  <div class="pull">A task list tells the agent what to do. A goal tells it what matters.</div>
+
+  <h3>How I plan with goals</h3>
+  <ol>
+    <li><strong>Plan the tasks.</strong> Break the design doc into concrete tasks, as usual.</li>
+    <li><strong>Set the goal.</strong> A specific outcome with a date or an event: a release, a demo, a deadline.</li>
+    <li><strong>Organize by goal.</strong> Select only the tasks required to achieve that goal. Everything else goes to a later goal.</li>
+    <li><strong>Execute toward the goal.</strong> The agent works the selected tasks and flags anything that threatens the goal.</li>
+    <li><strong>Move to the next goal.</strong> When the goal is met, set the next one and repeat.</li>
+  </ol>
+
+  <h3>What a good goal looks like</h3>
+  <p>An observable outcome, a place to check it, and a time. That gives the agent permission to cut scope, and gives you a clear test for "done."</p>
+  <div class="two">
+    <div class="callout"><span class="label">Weak</span>
+      <p>"Work on the auth module."</p>
+      <p>"Continue with the next task."</p>
+      <p>"Improve performance."</p>
+    </div>
+    <div class="callout blue"><span class="label">Strong</span>
+      <p>"Users can sign in with SSO on the test environment by Friday."</p>
+      <p>"For Thursday's demo, show upload → process → result on one real file."</p>
+      <p>"p95 under 300 ms at 2x current load before the release on the 15th."</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============ 06 ============ -->
+<section>
+  <h2 class="chapter"><span class="num">Chapter 06</span>Record decisions as ADRs</h2>
+  <p class="lede"><a href="https://adr.github.io">Architecture Decision Records</a> are an integral part of development now. With agents proposing many paths, writing down which one you chose, and why, is how a codebase stays coherent.</p>
+
+  <p>Agents regularly come up with different ways of doing the same thing. Sometimes the proposal is better than what you had in mind. Sometimes it is reasonable but wrong for your context, and you decide differently. Both outcomes are decisions, and both get documented.</p>
+
+  <p>ADRs live in every repository, usually under <code>docs/adr/</code>, and every workflow references them. The implementing agent reads the relevant ADRs before touching an area. Reviewers check changes against them. When a future session proposes reversing an old decision, the ADR shows the reasoning it would be throwing away.</p>
+
+  <h3>A minimal ADR</h3>
+<pre><code># ADR-0012: Use signed, short-lived tokens for service-to-service calls
+
+Status: Accepted          Date: 2026-11-12
+Context:   Services currently share a static API key. Rotation is manual
+           and a leaked key grants full access indefinitely.
+Options:   (A) static keys + rotation job  (B) mTLS  (C) signed JWT, 5 min TTL
+Decision:  C. Lowest operational cost for our deployment; scoped claims.
+Agent proposal: B was proposed by the architect agent. Rejected for now:
+           certificate management adds ops burden we cannot staff yet.
+Consequences: Need clock-skew tolerance; token-replay tests added to
+           the verification suite (see infra/verify/token_replay.sh).
+Revisit if: we move to a service mesh that provides mTLS for free.</code></pre>
+
+  <h3>Why the "agent proposal" line matters</h3>
+  <p>Recording what the agent suggested, and why you overruled it, does two things. It stops the same suggestion from coming back in every new session, because the agent can read that it was considered. And it keeps you honest: if the reason you wrote down stops being true, the ADR tells you exactly when to revisit.</p>
+
+  <div class="callout"><span class="label">When to write one</span>
+    <p>Any choice that is expensive to reverse, that affects more than one component, or where you chose differently from what an agent recommended.</p>
+  </div>
+</section>
+
+<!-- ============ 07 ============ -->
+<section>
+  <h2 class="chapter"><span class="num">Chapter 07</span>Implement in a plan-first loop</h2>
+  <p class="lede">Most of the work is planning first, then implementation. By the time Claude writes code, the hard questions have answers.</p>
+
+  <p>With a design doc, ADRs, and a goal in place, implementation becomes the most predictable phase. Claude works from a written plan, in small slices, each one ending in something that can be verified.</p>
+
+  <h3>Practices that keep implementation clean</h3>
+  <ul>
+    <li><strong>Plan before code, every time.</strong> Even for a small change, ask for the plan first: files touched, approach, tests. Review it before saying go.</li>
+    <li><strong>Small, verifiable slices.</strong> Each slice should leave the system working and tested. Large unverified diffs are where confidence goes to die.</li>
+    <li><strong>Tests alongside code.</strong> The implementer writes tests in the same slice, derived from the verification plan in the design doc.</li>
+    <li><strong>Point at the ADRs.</strong> "Read ADR-0012 before changing the auth client" prevents a whole class of well-intentioned regressions.</li>
+    <li><strong>Keep the goal visible.</strong> Remind the agent of the goal at the start of each session so it can flag work that does not serve it.</li>
+  </ul>
+
+  <h3>The handoff to verification</h3>
+  <p>A slice is "implemented" when the code compiles, the tests the implementer wrote pass, and the agent can summarize what changed and what it did not test. That last part is important. An honest list of untested areas is the starting point for the adversarial review.</p>
+
+<pre><code>Slice summary
+- Changed: token issuer, middleware validation, 3 call sites
+- Tests added: issue/verify round trip, expiry, wrong audience
+- Not yet tested: clock skew &gt; 30s, replay within TTL, revoked signing key
+- Goal check: on track for "SSO on test env by Friday"</code></pre>
+</section>
+
+<!-- ============ 08 ============ -->
+<section>
+  <h2 class="chapter"><span class="num">Chapter 08</span>Verification is the bottleneck</h2>
+  <p class="lede">The big part of the work is verification. It is also the bottleneck for releasing with confidence, so it deserves the most structure.</p>
+
+  <p>When an agent can produce a feature in an hour, the question is no longer "can we build it?" but "how do we know it is right?" I treat verification as layers, each catching what the previous one misses.</p>
+
+  <table>
+    <tr><th>Layer</th><th>What it catches</th><th>Who runs it</th></tr>
+    <tr><td>Tests</td><td>Regressions, contract breaks, known edge cases.</td><td>Implementer, CI</td></tr>
+    <tr><td>Adversarial review</td><td>Edge cases nobody listed, misuse, logic gaps.</td><td>Several reviewer agents</td></tr>
+    <tr><td>Formal proofs</td><td>Violations of core invariants, for all inputs.</td><td>Lean, written with Claude</td></tr>
+    <tr><td>Attack scripts</td><td>Token hijacking, permission escalation, malicious users.</td><td>Claude-written scripts</td></tr>
+    <tr><td>Second opinion</td><td>Blind spots shared by one model family.</td><td>Codex, via Claude</td></tr>
+    <tr><td>Environment checks</td><td>Config, networking, real dependencies.</td><td>Claude on the test env</td></tr>
+  </table>
+
+  <h3>Adversarial agents</h3>
+  <p>For most changes, I run a set of agents whose only job is to break the code. Each gets a different angle: one looks for edge cases in inputs, one for concurrency and ordering problems, one for failure handling, one for security. They report ranked findings with reproduction steps. Claude triages them, fixes what is real, and reruns everything.</p>
+  <p>Running several reviewers with distinct briefs works better than one reviewer asked to "check everything." Narrow briefs produce deeper findings.</p>
+
+  <h3>Formal verification with Lean</h3>
+  <p>For the parts of a system where being wrong is expensive, such as a permission check, a state machine, or an allocation rule, tests are not enough, because tests check examples. A proof checks every case. I use <a href="https://lean-lang.org"><strong>Lean</strong></a> to write proofs of the core invariants, with Claude drafting the model and the proof and Lean checking it.</p>
+  <p>You do not need to prove the whole system. Pick the small kernel whose correctness everything else depends on, model it, and prove the properties that matter:</p>
+<pre><code>-- A user can never act on a resource outside their granted scope.
+theorem no_scope_escalation (u : User) (r : Resource) (a : Action) :
+    authorize u r a = true → r.scope ∈ u.grants := by
+  ...</code></pre>
+  <p>The proof becomes part of the verification suite. If a later change breaks the invariant in the model, the proof stops checking, and you find out before review.</p>
+
+  <h3>Infrastructure verification scripts</h3>
+  <p>For infrastructure and security properties, I ask Claude to write scripts that attack the system the way a real adversary would, then run them against local and test environments. These come straight from the trust boundaries in the design doc:</p>
+  <ul>
+    <li><strong>Token hijacking.</strong> Replay a captured token, use it after logout, present it to the wrong service, tamper with its claims, use an expired or revoked one.</li>
+    <li><strong>Permissions.</strong> Attempt every action with every role, including roles that should not exist. Check that least privilege actually holds, not just that the happy path works.</li>
+    <li><strong>Malicious user behavior.</strong> Craft a user with deliberately wrong or excessive permissions and walk them through real flows: escalating their own role, reading another tenant's data, chaining two harmless actions into a harmful one.</li>
+  </ul>
+<pre><code>infra/verify/
+  token_replay.sh        # reuse a token after logout and after rotation
+  token_audience.sh      # present service-A token to service-B
+  perm_matrix.py         # every role × every action, expect allow/deny table
+  malicious_user.py      # crafted over-privileged user walks real flows
+  report.md              # generated: pass/fail per check, with evidence</code></pre>
+  <p>These scripts are written once, kept in the repository, and rerun on every significant change. The same scripts later run against the test environment (Chapter 11).</p>
+
+  <div class="callout"><span class="label">The principle</span>
+    <p>Every claim about the system ("tokens cannot be replayed", "users cannot see other tenants") should have a script or proof that tries to make it false.</p>
+  </div>
+</section>
+
+<!-- ============ 09 ============ -->
+<section>
+  <h2 class="chapter"><span class="num">Chapter 09</span>The second-opinion loop</h2>
+  <p class="lede">One model reviewing its own work has blind spots. A second model, asked by the first, catches a different set of problems.</p>
+
+  <p>After Claude's own adversarial pass, I get a second opinion from a different model. OpenAI released a <a href="https://github.com/openai/codex-plugin-cc">Codex plugin for Claude Code</a> that lets Claude talk to <a href="https://openai.com/codex/">Codex</a> directly, so this happens inside the same session: Claude asks Codex to review the change, Codex comes back with its review, and we look at it together.</p>
+
+  <h3>The loop, step by step</h3>
+  <ol>
+    <li><strong>Claude implements</strong> the slice against the plan.</li>
+    <li><strong>Claude runs an adversarial review</strong> with its reviewer agents, finds issues, and fixes them.</li>
+    <li><strong>Claude asks Codex</strong>, through the Codex plugin, for an independent review of the same change.</li>
+    <li><strong>Codex returns its review.</strong></li>
+    <li><strong>We triage together.</strong> Which findings are real, which are style, which conflict with an ADR.</li>
+    <li><strong>Fixes go back to Claude.</strong> Claude implements them.</li>
+    <li><strong>Claude reruns every verification step</strong>: tests, adversarial checks, proofs, attack scripts. Not just the ones related to the fix.</li>
+    <li><strong>Push and open the pull request</strong> once everything is green.</li>
+  </ol>
+
+  <h3>Triage, not obedience</h3>
+  <p>A second opinion is input, not instruction. Some findings will be excellent. Some will contradict a decision you made deliberately, and the ADR is how you answer them. Some will be preferences. The value is in the disagreement: where two models see the code differently is exactly where a human should look.</p>
+
+  <h3>Why rerun everything</h3>
+  <p>Fixes introduce regressions. A fix for a race condition can break an invariant that the proof was checking; a fix for input validation can change what an attack script sees. Rerunning the full suite after each round of fixes is cheap with agents and is the step most often skipped by hand.</p>
+
+  <div class="callout blue"><span class="label">Prompt pattern</span>
+    <p>"Ask Codex for a second-opinion review of this branch against the design doc and ADRs. Bring back its findings, mark which ones you agree with and why, and do not apply anything until we have triaged."</p>
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section>
+  <h2 class="chapter"><span class="num">Chapter 10</span>Pull request stewardship</h2>
+  <p class="lede">Opening a pull request is the start of a second review cycle, not the end of the work. A steward carries it the rest of the way.</p>
+
+  <p>Once the PR is open, CI and the other automated flows run, and they can surface new issues. Third-party code reviewers, both automated and human, leave comments. Each of those can lead to more fixes. This is a lot of waiting and context switching, and it is exactly the kind of work an agent is good at.</p>
+
+  <h3>The steward's job</h3>
+  <p>I hand the PR to a stewardship workflow, using <a href="https://claude.com/resources/articles/introducing-claude-ship">Claude Ship</a>: the <a href="https://code.claude.com/docs/en/ship-command"><code>/ship</code> and <code>/steward</code> commands</a> in Claude Code. <code>/ship</code> pushes the branch, opens the PR, and reviews it; <code>/steward</code> picks up a PR that is already open. The steward:</p>
+  <ul>
+    <li>Watches CI and fixes failures that come from the change.</li>
+    <li>Waits until every review has been heard, then reads each comment.</li>
+    <li>Fixes what should be fixed, replies with reasoning where it should not, and points to ADRs where a decision is already recorded.</li>
+    <li>Reruns verification after each round of changes.</li>
+    <li>Keeps going until the PR is approved.</li>
+    <li>Then tells me it is done and ready to go.</li>
+  </ul>
+
+  <h3>The human merges</h3>
+  <p>The merge is mine. The steward brings the PR to the point where every check is green and every reviewer is satisfied, and then stops. I read the summary, look at anything that changed during review, and merge it myself. This is a deliberate line: agents carry the work, and a person makes the release decision.</p>
+
+  <div class="callout sage"><span class="label">Guardrails for a steward</span>
+    <ul>
+      <li>Never skip, disable, or weaken a test to make CI pass.</li>
+      <li>Never resolve a reviewer's thread without either a fix or a written reason.</li>
+      <li>Never merge. Report "ready" and stop.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section>
+  <h2 class="chapter"><span class="num">Chapter 11</span>After merge: test environments</h2>
+  <p class="lede">Verification does not stop at merge. The same checks that ran locally run again where the system actually lives.</p>
+
+  <p>The verification scripts I developed locally do not get thrown away after the PR. Once the change is merged and deployed, I ask Claude to switch to the testing environment. Claude now talks to that environment directly and runs the same suite against it: the tests, the permission matrix, the token checks, the malicious-user flows.</p>
+
+  <p>This catches a different class of problem: configuration drift, missing secrets, network policy that differs from local, a dependency that behaves differently with real data. Code that was correct can still be deployed incorrectly.</p>
+
+  <h3>Report where the work is tracked</h3>
+  <p>Claude produces a report of the test-environment run: what was checked, what passed, what failed, with evidence. That report goes onto the issue tracker, attached to the work it verifies. Then we keep moving to the next item.</p>
+<pre><code>Test environment verification — ticket #&lt;id&gt;
+Environment: test   Build: &lt;sha&gt;   Run: 2026-11-20 14:05 UTC
+
+  ✓ smoke: sign-in, upload, process, result
+  ✓ perm_matrix: 42/42 allow/deny as expected
+  ✓ token_replay: rejected after logout and after rotation
+  ✓ token_audience: cross-service token rejected
+  ✗ malicious_user: role self-escalation returns 500, expected 403
+      → follow-up issue opened, linked here</code></pre>
+  <p>A failing check is not a crisis; it is a new, well-documented issue with a reproduction attached. That is the point of verifying in the real environment.</p>
+
+  <div class="callout"><span class="label">Safety note</span>
+    <p>Give the agent access only to test environments, with credentials scoped to that environment. Attack scripts should never point at production, and the environment switch should be explicit, not inferred.</p>
+  </div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section>
+  <h2 class="chapter"><span class="num">Chapter 12</span>Security cadence and closing the loop</h2>
+  <p class="lede">Two habits keep the whole system healthy: regular security reviews, and making sure every project actually ships.</p>
+
+  <h3>A security review cadence</h3>
+  <p>Claude Code has a built-in <a href="https://support.claude.com/en/articles/11932705-automated-security-reviews-in-claude-code">security review</a> command (<code>/security-review</code>, also available as a <a href="https://github.com/anthropics/claude-code-security-review">GitHub Action</a>), and I run it on my repositories on a regular rhythm: every week, or every few days. A practical trigger I use is my usage window. Just before my Claude usage resets, if I have tokens left, I spend them on security reviews across repositories. Unused capacity becomes a sweep for issues, and whatever it finds becomes the next round of fixes.</p>
+  <p>Periodic reviews catch what per-change reviews miss: a dependency that picked up a vulnerability, an old endpoint nobody has touched in months, a secret that crept into a config file, permissions that slowly widened.</p>
+
+  <h3>Close the loop</h3>
+  <p>The best part of this workflow is closing the loop. For my personal projects, I make sure everything gets released. A project that is "almost done" teaches you very little; a released one teaches you how it behaves in the real world.</p>
+  <p>Claude sets up the CI pipelines for these projects too: tests, linting, the verification scripts, builds, and the release process itself. Once that exists, releasing is a routine step rather than an event, and every change goes through the same loop.</p>
+
+  <h3>What this gives you</h3>
+  <p>In most cases, this workflow works well and gives a lot of autonomy across most steps. Agents research, design, implement, review, attack, steward, and verify. I set goals, make decisions, triage disagreements, and merge. The result is software I can release with confidence, with a written trail of why it is the way it is.</p>
+
+  <div class="pull">Agents carry the work. Humans set goals, make decisions, and press merge.</div>
+
+  <p>None of this is exotic. It is research, design, decision records, layered verification, review, and release, the same disciplines good engineering has always relied on. What changes with agents is that you can afford to do all of them, every time.</p>
+</section>
+
+<!-- ============ APPENDIX ============ -->
+<section>
+  <h2 class="chapter"><span class="num">Appendix A</span>One-page checklist</h2>
+  <p class="lede">The whole loop on a single page.</p>
+
+  <div class="two">
+    <div>
+      <h4>Before building</h4>
+      <ul class="check">
+        <li>Research done in artifacts, with at least two options compared</li>
+        <li>Bottlenecks, failure modes, and security surface listed per option</li>
+        <li>Spike evidence for the chosen approach</li>
+        <li>System design doc: goal, non-goals, scale, reliability, security</li>
+        <li>Verification plan written in the design doc</li>
+        <li>ADRs for every hard-to-reverse choice, including overruled agent proposals</li>
+        <li>A goal with an outcome, a place to check it, and a date</li>
+        <li>Tasks selected for that goal only</li>
+      </ul>
+      <h4>Building</h4>
+      <ul class="check">
+        <li>Plan reviewed before each slice</li>
+        <li>Tests in the same slice as the code</li>
+        <li>Slice summary lists what is not yet tested</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Verifying</h4>
+      <ul class="check">
+        <li>Adversarial agents with distinct briefs</li>
+        <li>Lean proofs for the core invariants</li>
+        <li>Attack scripts: token hijacking, permissions, malicious users</li>
+        <li>Second opinion from Codex, triaged against ADRs</li>
+        <li>Full suite rerun after every round of fixes</li>
+      </ul>
+      <h4>Shipping</h4>
+      <ul class="check">
+        <li>PR opened, steward carries it through CI and reviews</li>
+        <li>Every comment fixed or answered</li>
+        <li>Human reviews the summary and merges</li>
+        <li>Same suite run on the test environment</li>
+        <li>Report attached in the issue tracker</li>
+      </ul>
+      <h4>Always</h4>
+      <ul class="check">
+        <li>Security review every few days or weekly</li>
+        <li>CI pipeline on every project</li>
+        <li>Everything gets released</li>
+        <li>Next goal set</li>
+      </ul>
+    </div>
+  </div>
+
+  </section>
+<section>
+  <h2 class="chapter"><span class="num">Appendix B</span>Tools and further reading</h2>
+  <p class="lede">The tools that fill each role in this workflow, with links to their official pages and docs.</p>
+  <table>
+    <tr><th>Tool</th><th>Role in the loop</th><th>Link</th></tr>
+    <tr><td>Claude Code</td><td>Implementation, review, stewardship, verification</td><td><a href="https://code.claude.com/docs/en/overview">code.claude.com/docs</a></td></tr>
+    <tr><td>Skills</td><td>Packaged, repeatable process</td><td><a href="https://code.claude.com/docs/en/skills">Claude Code skills</a></td></tr>
+    <tr><td>Subagents</td><td>Specialized agents with narrow briefs</td><td><a href="https://code.claude.com/docs/en/subagents">Claude Code subagents</a></td></tr>
+    <tr><td>Plugins</td><td>Bundled skills, agents, hooks, MCP</td><td><a href="https://code.claude.com/docs/en/plugins/overview">Claude Code plugins</a></td></tr>
+    <tr><td>Artifacts</td><td>Research, design docs, RFC-style review</td><td><a href="https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them">Claude artifacts</a></td></tr>
+    <tr><td>Security review</td><td>Regular security sweeps</td><td><a href="https://support.claude.com/en/articles/11932705-automated-security-reviews-in-claude-code">/security-review</a> · <a href="https://github.com/anthropics/claude-code-security-review">GitHub Action</a></td></tr>
+    <tr><td>Claude Ship</td><td>PR stewardship to approval</td><td><a href="https://claude.com/resources/articles/introducing-claude-ship">Introducing Claude Ship</a> · <a href="https://code.claude.com/docs/en/ship-command">/ship and /steward</a></td></tr>
+    <tr><td>Codex plugin</td><td>Second-opinion review from Claude Code</td><td><a href="https://github.com/openai/codex-plugin-cc">codex-plugin-cc</a> · <a href="https://openai.com/codex/">Codex</a></td></tr>
+    <tr><td>herdr</td><td>One view of every agent session</td><td><a href="https://github.com/ogulcancelik/herdr">herdr</a></td></tr>
+    <tr><td>Claude-Mem</td><td>Persistent memory across sessions</td><td><a href="https://github.com/thedotmack/claude-mem">claude-mem</a></td></tr>
+    <tr><td>Lean</td><td>Formal proofs of core invariants</td><td><a href="https://lean-lang.org">lean-lang.org</a></td></tr>
+    <tr><td>ADRs</td><td>Recording decisions</td><td><a href="https://adr.github.io">adr.github.io</a></td></tr>
+    <tr><td>GitHub Actions</td><td>CI pipelines and releases</td><td><a href="https://docs.github.com/en/actions">GitHub Actions docs</a></td></tr>
+  </table>
+  <p>The companion article and an online copy of this guide are at <a href="https://adityakarnam.com/shipping-with-claude-practical-guide/">adityakarnam.com/shipping-with-claude-practical-guide</a>.</p>
+  <div class="end">
+    <p><strong>Shipping with Claude: A Practical Guide.</strong> First edition, November 2026. By Aditya Karnam. Free to read and share. More writing at <a href="https://adityakarnam.com">adityakarnam.com</a> and code at <a href="https://github.com/adityak74">github.com/adityak74</a>.</p>
+    <p>Tool names (Claude Code, Claude Ship, Codex and its Claude Code plugin, herdr, Claude-Mem, Lean) describe roles in this workflow as I use them today. Product names belong to their respective owners. This guide is independent and not affiliated with or endorsed by any of them.</p>
+  </div>
+</section>
+
+</body>
+</html>
