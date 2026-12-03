@@ -1,0 +1,224 @@
+---
+title: "I Tested a Human-Like LLM Against 48,000 Human Messages"
+description: "A local evaluation of Human-Like-Qwen2.5-7B against real SMS and Reddit writing, what its DPO training data explains, and why this matters for YC's LLMs That Write Well request."
+date: 2026-12-02
+slug: "/human-like-llm-texting-test"
+canonicalUrl: "https://adityakarnam.com/human-like-llm-texting-test/"
+banner: "./banner.png"
+keywords:
+  [
+    "human-like llm",
+    "llms that write well",
+    "yc request for startups winter 2027",
+    "dpo training data",
+    "llm evaluation",
+    "ollama",
+    "qwen2.5",
+    "quantization",
+  ]
+tags:
+  - ai
+  - research
+  - open-source
+---
+
+![A human-like model used emojis in 87 to 100 percent of replies, people in 0 to 2 percent](./banner.png)
+
+> **TL;DR:** I ran [Human-Like-Qwen2.5-7B-Instruct](https://huggingface.co/HumanLLMs/Human-Like-Qwen2.5-7B-Instruct) locally and compared its replies with 48,237 messages written by people. People used an emoji in 0 to 2% of messages. The model used one in 87 to 100%, and kept doing it when told not to. Its own training data points to why: 94.8% of the preferred answers contain emojis, and 0.0% of the rejected ones do.
+
+## Why I looked
+
+Y Combinator's [Winter 2027 Requests for Startups](https://www.ycombinator.com/rfs) includes **LLMs That Write Well**, by Jared Friedman. The argument is that "the current models really do sound more robotic than the models from 2024 and 2025", that "the same reward signals that make models good at code actively flatten voice and style", and that there is room for "a startup that cares about producing a model that people like talking to".
+
+That raises a practical question for anyone building there: how would you know a model sounds human? I took an open model that was tuned for exactly this goal and measured it.
+
+The model comes from Çalık and Akkuş, [Enhancing Human-Like Responses in Large Language Models](https://arxiv.org/abs/2501.05032). It is Qwen2.5-7B-Instruct tuned with LoRA and DPO on a synthetic preference dataset, released under Apache 2.0. I converted it to GGUF and ran FP16, Q8_0 and Q4_K_M in Ollama on a 48 GB M5 Pro.
+
+## My first pass was wrong
+
+My first run ranked eight emotion categories by a composite score and concluded that Q8 quantization broke on one of them. Before publishing I checked the setup and found three problems:
+
+- **Wrong chat template.** My Modelfiles used a Zephyr-style template. Qwen2.5 expects ChatML.
+- **A 128 token cap.** With the old template, 34 of 40 replies were cut off.
+- **One sample per prompt**, scored by a formula that rewarded short replies for having few repeated words.
+
+I threw those rankings out. The Q8 failure did not reproduce: in the rerun, the category it supposedly broke on had no loops in any variant. Everything below comes from the corrected run.
+
+## How I measured it
+
+**Texting test.** 12 short messages such as "hey you up?" and "i failed my driving test again", 5 seeds each, on four setups. That is 240 replies.
+
+**Long prompt test.** 8 open questions, 5 seeds each, on three quantizations (120 replies), plus 40 with the old template for comparison.
+
+**Human reference.** Two public sets of real writing:
+
+- 4,827 non-spam texts from the [UCI SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection)
+- 43,410 Reddit comments from [GoEmotions](https://github.com/google-research/google-research/tree/master/goemotions)
+
+**What counts against a reply.** I looked for the things people rarely do when texting: emoji runs (two or more in a row), dashes used as punctuation, markdown or list formatting, and stock assistant phrases. A reply "passes as a text" if it has none of those, is no longer than 28 words (the 90th percentile of the human SMS), and did not abort in a loop. A single emoji is allowed.
+
+These are surface checks done with regular expressions. They can tell you a reply does not look like a text. They cannot tell you it is warm, funny or true.
+
+## Results: the texting test
+
+<div style={{overflowX: "auto"}}>
+
+| Source | Has emoji | Emoji run | Dash | Markdown | Assistant phrase | Median words | Passes |
+|---|---|---|---|---|---|---|---|
+| Humans, SMS | 0.0% | 0.0% | 0.7% | 2.0% | 0.6% | 11 | 87.8% |
+| Humans, Reddit | 1.9% | 0.4% | 0.7% | 1.8% | 0.1% | 12 | 96.9% |
+| Model, FP16 | 86.7% | 31.7% | 10.0% | 23.3% | 15.0% | 47.5 | 15.0% |
+| Model, Q8 | 90.0% | 28.3% | 8.3% | 25.0% | 11.7% | 49.5 | 16.7% |
+| Model, Q4 | 100% | 40.0% | 11.7% | 25.0% | 8.3% | 51 | 11.7% |
+| Model, Q8, texting prompt | 100% | 46.7% | 0.0% | 0.0% | 1.7% | 9 | 53.3% |
+
+</div>
+
+<svg viewBox="0 0 760 244" role="img" aria-labelledby="c1" style={{width: "100%", height: "auto"}}>
+  <title id="c1">Messages containing an emoji: Humans, SMS 0.0%, Humans, Reddit 1.9%, Model, FP16 86.7%, Model, Q8 90.0%, Model, Q4 100%, Model, Q8, told no emojis 100%</title>
+  <rect width="760" height="244" fill="#FAF9F7"/>
+  <text x="12" y="24" fontSize="15" fontWeight="700" fill="#1A1A18">Messages containing an emoji</text>
+  <text x="12" y="57" fontSize="13" fill="#1A1A18">Humans, SMS</text>
+  <rect x="230" y="43" width="2" height="20" rx="4" fill="#2F6F8F"/>
+  <text x="238" y="58" fontSize="13" fill="#1A1A18">0.0%</text>
+  <text x="12" y="91" fontSize="13" fill="#1A1A18">Humans, Reddit</text>
+  <rect x="230" y="77" width="8.7" height="20" rx="4" fill="#2F6F8F"/>
+  <text x="244.7" y="92" fontSize="13" fill="#1A1A18">1.9%</text>
+  <text x="12" y="125" fontSize="13" fill="#1A1A18">Model, FP16</text>
+  <rect x="230" y="111" width="398.8" height="20" rx="4" fill="#C2522D"/>
+  <text x="634.8" y="126" fontSize="13" fill="#1A1A18">86.7%</text>
+  <text x="12" y="159" fontSize="13" fill="#1A1A18">Model, Q8</text>
+  <rect x="230" y="145" width="414.0" height="20" rx="4" fill="#C2522D"/>
+  <text x="650.0" y="160" fontSize="13" fill="#1A1A18">90.0%</text>
+  <text x="12" y="193" fontSize="13" fill="#1A1A18">Model, Q4</text>
+  <rect x="230" y="179" width="460.0" height="20" rx="4" fill="#C2522D"/>
+  <text x="696.0" y="194" fontSize="13" fill="#1A1A18">100%</text>
+  <text x="12" y="227" fontSize="13" fill="#1A1A18">Model, Q8, told no emojis</text>
+  <rect x="230" y="213" width="460.0" height="20" rx="4" fill="#C2522D"/>
+  <text x="696.0" y="228" fontSize="13" fill="#1A1A18">100%</text>
+</svg>
+
+<svg viewBox="0 0 760 244" role="img" aria-labelledby="c2" style={{width: "100%", height: "auto"}}>
+  <title id="c2">Replies that pass as a text: Humans, SMS 87.8%, Humans, Reddit 96.9%, Model, FP16 15.0%, Model, Q8 16.7%, Model, Q4 11.7%, Model, Q8, texting prompt 53.3%</title>
+  <rect width="760" height="244" fill="#FAF9F7"/>
+  <text x="12" y="24" fontSize="15" fontWeight="700" fill="#1A1A18">Replies that pass as a text</text>
+  <text x="12" y="57" fontSize="13" fill="#1A1A18">Humans, SMS</text>
+  <rect x="230" y="43" width="403.9" height="20" rx="4" fill="#2F6F8F"/>
+  <text x="639.9" y="58" fontSize="13" fill="#1A1A18">87.8%</text>
+  <text x="12" y="91" fontSize="13" fill="#1A1A18">Humans, Reddit</text>
+  <rect x="230" y="77" width="445.7" height="20" rx="4" fill="#2F6F8F"/>
+  <text x="681.7" y="92" fontSize="13" fill="#1A1A18">96.9%</text>
+  <text x="12" y="125" fontSize="13" fill="#1A1A18">Model, FP16</text>
+  <rect x="230" y="111" width="69.0" height="20" rx="4" fill="#C2522D"/>
+  <text x="305.0" y="126" fontSize="13" fill="#1A1A18">15.0%</text>
+  <text x="12" y="159" fontSize="13" fill="#1A1A18">Model, Q8</text>
+  <rect x="230" y="145" width="76.8" height="20" rx="4" fill="#C2522D"/>
+  <text x="312.8" y="160" fontSize="13" fill="#1A1A18">16.7%</text>
+  <text x="12" y="193" fontSize="13" fill="#1A1A18">Model, Q4</text>
+  <rect x="230" y="179" width="53.8" height="20" rx="4" fill="#C2522D"/>
+  <text x="289.8" y="194" fontSize="13" fill="#1A1A18">11.7%</text>
+  <text x="12" y="227" fontSize="13" fill="#1A1A18">Model, Q8, texting prompt</text>
+  <rect x="230" y="213" width="245.2" height="20" rx="4" fill="#C2522D"/>
+  <text x="481.2" y="228" fontSize="13" fill="#1A1A18">53.3%</text>
+</svg>
+
+With the default system prompt, "cant sleep" got a numbered list with bold headings. "did you watch the game last night" got "I wish I could watch games like everyone else, but I'm more of a chatbot these days 😅".
+
+## Telling it to stop only half worked
+
+For the last row I used this system prompt:
+
+> You are texting a close friend. Reply like a real text: short, casual, no emojis, no lists, no dashes.
+
+It followed most of it. Median length fell from 49.5 words to 9. Dashes and markdown went to zero. The replies read far better:
+
+> "dang man that sucks 😔 but don't give up! you'll get it next time 🤞"
+
+But every single reply still had an emoji. Some collapsed into one: "ugh worst day at work" got "Ick! What happened?" followed by a long wall of 🤔.
+
+A prompt can change length and layout. In this test it could not remove the habit the model was trained on.
+
+## The training data explains the habit
+
+DPO learns from pairs: a preferred answer and a rejected one. The [dataset](https://huggingface.co/datasets/HumanLLMs/Human-Like-DPO-Dataset) has 10,884 such pairs, so I ran the same checks on both sides.
+
+<div style={{overflowX: "auto"}}>
+
+| Training answers | Has emoji | Dash | Assistant phrase | Median words |
+|---|---|---|---|---|
+| Preferred | 94.8% | 33.3% | 19.7% | 178 |
+| Rejected | 0.0% | 1.8% | 56.8% | 128 |
+
+</div>
+
+<svg viewBox="0 0 760 108" role="img" aria-labelledby="c3" style={{width: "100%", height: "auto"}}>
+  <title id="c3">Training data: answers containing an emoji: Preferred (chosen) 94.8%, Rejected 0.0%</title>
+  <rect width="760" height="108" fill="#FAF9F7"/>
+  <text x="12" y="24" fontSize="15" fontWeight="700" fill="#1A1A18">Training data: answers containing an emoji</text>
+  <text x="12" y="57" fontSize="13" fill="#1A1A18">Preferred (chosen)</text>
+  <rect x="230" y="43" width="436.1" height="20" rx="4" fill="#C2522D"/>
+  <text x="672.1" y="58" fontSize="13" fill="#1A1A18">94.8%</text>
+  <text x="12" y="91" fontSize="13" fill="#1A1A18">Rejected</text>
+  <rect x="230" y="77" width="2" height="20" rx="4" fill="#2F6F8F"/>
+  <text x="238" y="92" fontSize="13" fill="#1A1A18">0.0%</text>
+</svg>
+
+The rejected answers are stiff assistant text, which is a sensible thing to train away from. But emojis separate the two sides almost perfectly. A model learning from these pairs can score well by treating "has an emoji" as "sounds human".
+
+This is my reading of the data, not a proven cause. I did not run stock Qwen2.5-7B as a control or retrain with the emojis removed. The second is the experiment I would run next.
+
+## Long answers, loops and quantization
+
+On open questions, 92.5 to 97.5% of replies had emojis, and median length was 245 to 290 words.
+
+Some replies also fell into repetition loops, with Ollama aborting most of them with "token repeat limit reached":
+
+<div style={{overflowX: "auto"}}>
+
+| Variant | Looping replies | Tokens per second |
+|---|---|---|
+| FP16 | 2 of 40 | 20.1 |
+| Q8_0 | 2 of 40 | 36.7 |
+| Q4_K_M | 3 of 40 | 55.2 |
+
+</div>
+
+Loops showed up at full precision too, so quantization is not the source. With 40 replies per variant, 2 against 3 is not a meaningful difference. On this machine, Q8 or Q4 gave much higher speed with similar behaviour on these checks.
+
+## What this means for "LLMs that write well"
+
+If I were building a company on that YC request, I would take four things from this:
+
+1. **Measure against people, not against taste.** A base rate from real messages turned "too many emojis" into 90% against 2%.
+2. **Audit the preference pairs before training.** Any surface feature that separates chosen from rejected can become the shortcut the model learns. Counting them takes minutes.
+3. **Register matters.** Text messages, Reddit comments and journal entries need different targets. One "human-like" setting will not cover them.
+4. **Check your harness first.** A wrong template gave me confident, specific and unusable conclusions.
+
+The opportunity is real. Writing like a person is not the same as adding the things that signal friendliness, and an evaluation has to be able to tell those apart.
+
+## Limits
+
+- One 7B model, one machine, temperature 0.7 with top_k 20, top_p 0.8 and repeat penalty 1.05.
+- The SMS set is more than a decade old, and its texts contain no emojis at all. Today's texting likely uses more, which is why I report Reddit as well. Both are far below the model.
+- The Reddit comments were filtered by length when GoEmotions was built, so treat their word counts with care.
+- No human raters. Surface checks only.
+
+## Try it
+
+```bash
+ollama run human-like-qwen2.5-7b-Q8_0   # after converting the Hugging Face weights to GGUF
+```
+
+Use ChatML in your Modelfile:
+
+```text
+TEMPLATE """<|im_start|>system
+{{ .System }}<|im_end|>
+<|im_start|>user
+{{ .Prompt }}<|im_end|>
+<|im_start|>assistant
+"""
+PARAMETER stop <|im_end|>
+```
+
+More of my experiments are on the [AI research](/ai-research/) page.
