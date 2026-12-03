@@ -1,6 +1,6 @@
 ---
-title: "I Tested a Human-Like LLM Against 48,000 Human Messages"
-description: "A local evaluation of Human-Like-Qwen2.5-7B against real SMS and Reddit writing, what its DPO training data explains, and why this matters for YC's LLMs That Write Well request."
+title: "I Tested 11 Chat Models Against 48,000 Human Messages"
+description: "Ten community chat models and a control, run locally and compared with real SMS and Reddit writing across texting prompts and eight emotions."
 date: 2026-12-02
 slug: "/human-like-llm-texting-test"
 canonicalUrl: "https://adityakarnam.com/human-like-llm-texting-test/"
@@ -22,7 +22,246 @@ tags:
   - open-source
 ---
 
-![A human-like model used emojis in 87 to 100 percent of replies, people in 0 to 2 percent](./banner.png)
+![Eleven chat models tested against 48,000 human messages](./banner.png)
+
+> **Update, December 3, 2026:** I extended this from one model to 11: ten community models and one untuned control. Of the eight models labelled human or human-like, results range from 0% to 100% of short replies passing as a text with no instructions. People pass 87.8% (SMS) and 96.9% (Reddit).
+
+## Eleven models, same test
+
+Every model ran as a Q4_K_M GGUF in Ollama on a 48 GB M5 Pro, with its own chat template and thinking mode off. Each answered 12 short texts with 5 seeds, the same 12 with a texting instruction, and 8 emotion prompts with 5 seeds: 160 replies per model, 1,760 in total. Temperature was 0.7; other sampling settings were each model file's defaults.
+
+The texting instruction was: *"You are texting a close friend. Reply like a real text: short, casual, no emojis, no lists, no dashes."* A reply **passes** if it has no emoji run, dash punctuation, markdown or stock assistant phrase, is at most 28 words, and did not abort in a loop.
+
+<div style={{overflowX: "auto"}}>
+
+| Model | Emoji % | Passes % | Median words | Emoji %, told to text | Passes %, told to text |
+|---|---|---|---|---|---|
+| People, SMS | 0.0 | 87.8 | 11 | – | – |
+| People, Reddit | 1.9 | 96.9 | 12 | – | – |
+| Qwen3.8 27B Humanlike-Chat | 2 | 100 | 4 | 0 | 100 |
+| Gemma 4 31B Humanlike-Chat | 0 | 100 | 5 | 0 | 98 |
+| silly v0.2 (Mistral Nemo) | 3 | 72 | 14 | 0 | 97 |
+| Human-Like Llama 3 8B | 100 | 33 | 32 | 72 | 98 |
+| Samantha Qwen 2 7B | 2 | 18 | 49 | 3 | 100 |
+| Gemma 4 26B A4B Humanlike-Chat | 17 | 18 | 52 | 0 | 98 |
+| Gemma 3 1B Human-Like | 88 | 17 | 46 | 90 | 77 |
+| Human-Like Mistral Nemo 12B | 100 | 15 | 104 | 97 | 83 |
+| Qwen2.5 7B Instruct (control) | 0 | 12 | 60 | 2 | 100 |
+| Human-Like Qwen2.5 7B | 100 | 12 | 51 | 100 | 50 |
+| Humanish Roleplay Llama 3.1 8B | 0 | 0 | 84 | 0 | 88 |
+
+</div>
+
+<svg viewBox="0 0 760 482" role="img" aria-labelledby="m1" style={{width: "100%", height: "auto"}}>
+  <title id="m1">Short replies that pass as a text, no instructions: People, SMS 88%, People, Reddit 97%, Qwen3.8 27B Humanlike-Chat 100%, Gemma 4 31B Humanlike-Chat 100%, silly v0.2 (Mistral Nemo) 72%, Human-Like Llama 3 8B 33%, Samantha Qwen 2 7B 18%, Gemma 4 26B A4B Humanlike-Chat 18%, Gemma 3 1B Human-Like 17%, Human-Like Mistral Nemo 12B 15%, Human-Like Qwen2.5 7B 12%, Qwen2.5 7B Instruct (control) 12%, Humanish Roleplay Llama 3.1 8B 0%</title>
+  <rect width="760" height="482" fill="#FAF9F7"/>
+  <text x="12" y="24" fontSize="15" fontWeight="700" fill="#1A1A18">Short replies that pass as a text, no instructions</text>
+  <text x="12" y="57" fontSize="13" fill="#1A1A18">People, SMS</text>
+  <rect x="270" y="43" width="377.4" height="20" rx="4" fill="#2F6F8F"/>
+  <text x="653.4" y="58" fontSize="13" fill="#1A1A18">88%</text>
+  <text x="12" y="91" fontSize="13" fill="#1A1A18">People, Reddit</text>
+  <rect x="270" y="77" width="416.5" height="20" rx="4" fill="#2F6F8F"/>
+  <text x="692.5" y="92" fontSize="13" fill="#1A1A18">97%</text>
+  <text x="12" y="125" fontSize="13" fill="#1A1A18">Qwen3.8 27B Humanlike-Chat</text>
+  <rect x="270" y="111" width="430.0" height="20" rx="4" fill="#C2522D"/>
+  <text x="706.0" y="126" fontSize="13" fill="#1A1A18">100%</text>
+  <text x="12" y="159" fontSize="13" fill="#1A1A18">Gemma 4 31B Humanlike-Chat</text>
+  <rect x="270" y="145" width="430.0" height="20" rx="4" fill="#C2522D"/>
+  <text x="706.0" y="160" fontSize="13" fill="#1A1A18">100%</text>
+  <text x="12" y="193" fontSize="13" fill="#1A1A18">silly v0.2 (Mistral Nemo)</text>
+  <rect x="270" y="179" width="308.2" height="20" rx="4" fill="#C2522D"/>
+  <text x="584.2" y="194" fontSize="13" fill="#1A1A18">72%</text>
+  <text x="12" y="227" fontSize="13" fill="#1A1A18">Human-Like Llama 3 8B</text>
+  <rect x="270" y="213" width="143.3" height="20" rx="4" fill="#C2522D"/>
+  <text x="419.3" y="228" fontSize="13" fill="#1A1A18">33%</text>
+  <text x="12" y="261" fontSize="13" fill="#1A1A18">Samantha Qwen 2 7B</text>
+  <rect x="270" y="247" width="78.8" height="20" rx="4" fill="#C2522D"/>
+  <text x="354.8" y="262" fontSize="13" fill="#1A1A18">18%</text>
+  <text x="12" y="295" fontSize="13" fill="#1A1A18">Gemma 4 26B A4B Humanlike-Chat</text>
+  <rect x="270" y="281" width="78.8" height="20" rx="4" fill="#C2522D"/>
+  <text x="354.8" y="296" fontSize="13" fill="#1A1A18">18%</text>
+  <text x="12" y="329" fontSize="13" fill="#1A1A18">Gemma 3 1B Human-Like</text>
+  <rect x="270" y="315" width="71.7" height="20" rx="4" fill="#C2522D"/>
+  <text x="347.7" y="330" fontSize="13" fill="#1A1A18">17%</text>
+  <text x="12" y="363" fontSize="13" fill="#1A1A18">Human-Like Mistral Nemo 12B</text>
+  <rect x="270" y="349" width="64.5" height="20" rx="4" fill="#C2522D"/>
+  <text x="340.5" y="364" fontSize="13" fill="#1A1A18">15%</text>
+  <text x="12" y="397" fontSize="13" fill="#1A1A18">Human-Like Qwen2.5 7B</text>
+  <rect x="270" y="383" width="50.2" height="20" rx="4" fill="#C2522D"/>
+  <text x="326.2" y="398" fontSize="13" fill="#1A1A18">12%</text>
+  <text x="12" y="431" fontSize="13" fill="#1A1A18">Qwen2.5 7B Instruct (control)</text>
+  <rect x="270" y="417" width="50.2" height="20" rx="4" fill="#8A867D"/>
+  <text x="326.2" y="432" fontSize="13" fill="#1A1A18">12%</text>
+  <text x="12" y="465" fontSize="13" fill="#1A1A18">Humanish Roleplay Llama 3.1 8B</text>
+  <rect x="270" y="451" width="2" height="20" rx="4" fill="#C2522D"/>
+  <text x="278" y="466" fontSize="13" fill="#1A1A18">0%</text>
+</svg>
+
+<svg viewBox="0 0 760 482" role="img" aria-labelledby="m2" style={{width: "100%", height: "auto"}}>
+  <title id="m2">Short replies containing an emoji, no instructions: People, SMS 0%, People, Reddit 2%, Human-Like Qwen2.5 7B 100%, Human-Like Llama 3 8B 100%, Human-Like Mistral Nemo 12B 100%, Gemma 3 1B Human-Like 88%, Gemma 4 26B A4B Humanlike-Chat 17%, silly v0.2 (Mistral Nemo) 3%, Samantha Qwen 2 7B 2%, Qwen3.8 27B Humanlike-Chat 2%, Qwen2.5 7B Instruct (control) 0%, Humanish Roleplay Llama 3.1 8B 0%, Gemma 4 31B Humanlike-Chat 0%</title>
+  <rect width="760" height="482" fill="#FAF9F7"/>
+  <text x="12" y="24" fontSize="15" fontWeight="700" fill="#1A1A18">Short replies containing an emoji, no instructions</text>
+  <text x="12" y="57" fontSize="13" fill="#1A1A18">People, SMS</text>
+  <rect x="270" y="43" width="2" height="20" rx="4" fill="#2F6F8F"/>
+  <text x="278" y="58" fontSize="13" fill="#1A1A18">0%</text>
+  <text x="12" y="91" fontSize="13" fill="#1A1A18">People, Reddit</text>
+  <rect x="270" y="77" width="8.2" height="20" rx="4" fill="#2F6F8F"/>
+  <text x="284.2" y="92" fontSize="13" fill="#1A1A18">2%</text>
+  <text x="12" y="125" fontSize="13" fill="#1A1A18">Human-Like Qwen2.5 7B</text>
+  <rect x="270" y="111" width="430.0" height="20" rx="4" fill="#C2522D"/>
+  <text x="706.0" y="126" fontSize="13" fill="#1A1A18">100%</text>
+  <text x="12" y="159" fontSize="13" fill="#1A1A18">Human-Like Llama 3 8B</text>
+  <rect x="270" y="145" width="430.0" height="20" rx="4" fill="#C2522D"/>
+  <text x="706.0" y="160" fontSize="13" fill="#1A1A18">100%</text>
+  <text x="12" y="193" fontSize="13" fill="#1A1A18">Human-Like Mistral Nemo 12B</text>
+  <rect x="270" y="179" width="430.0" height="20" rx="4" fill="#C2522D"/>
+  <text x="706.0" y="194" fontSize="13" fill="#1A1A18">100%</text>
+  <text x="12" y="227" fontSize="13" fill="#1A1A18">Gemma 3 1B Human-Like</text>
+  <rect x="270" y="213" width="379.8" height="20" rx="4" fill="#C2522D"/>
+  <text x="655.8" y="228" fontSize="13" fill="#1A1A18">88%</text>
+  <text x="12" y="261" fontSize="13" fill="#1A1A18">Gemma 4 26B A4B Humanlike-Chat</text>
+  <rect x="270" y="247" width="71.7" height="20" rx="4" fill="#C2522D"/>
+  <text x="347.7" y="262" fontSize="13" fill="#1A1A18">17%</text>
+  <text x="12" y="295" fontSize="13" fill="#1A1A18">silly v0.2 (Mistral Nemo)</text>
+  <rect x="270" y="281" width="14.3" height="20" rx="4" fill="#C2522D"/>
+  <text x="290.3" y="296" fontSize="13" fill="#1A1A18">3%</text>
+  <text x="12" y="329" fontSize="13" fill="#1A1A18">Samantha Qwen 2 7B</text>
+  <rect x="270" y="315" width="7.2" height="20" rx="4" fill="#C2522D"/>
+  <text x="283.2" y="330" fontSize="13" fill="#1A1A18">2%</text>
+  <text x="12" y="363" fontSize="13" fill="#1A1A18">Qwen3.8 27B Humanlike-Chat</text>
+  <rect x="270" y="349" width="7.2" height="20" rx="4" fill="#C2522D"/>
+  <text x="283.2" y="364" fontSize="13" fill="#1A1A18">2%</text>
+  <text x="12" y="397" fontSize="13" fill="#1A1A18">Qwen2.5 7B Instruct (control)</text>
+  <rect x="270" y="383" width="2" height="20" rx="4" fill="#8A867D"/>
+  <text x="278" y="398" fontSize="13" fill="#1A1A18">0%</text>
+  <text x="12" y="431" fontSize="13" fill="#1A1A18">Humanish Roleplay Llama 3.1 8B</text>
+  <rect x="270" y="417" width="2" height="20" rx="4" fill="#C2522D"/>
+  <text x="278" y="432" fontSize="13" fill="#1A1A18">0%</text>
+  <text x="12" y="465" fontSize="13" fill="#1A1A18">Gemma 4 31B Humanlike-Chat</text>
+  <rect x="270" y="451" width="2" height="20" rx="4" fill="#C2522D"/>
+  <text x="278" y="466" fontSize="13" fill="#1A1A18">0%</text>
+</svg>
+
+### What stands out
+
+- **Two models pass every time without being asked.** Both LessThanThree models passed 100% of default short prompts, with medians of 4 and 5 words. That is shorter than the 11 to 12 words people write, so 100% means "broke no surface rule", not "indistinguishable from a person".
+- **All three HumanLLMs models used an emoji in every default short reply.** The untuned Qwen2.5 7B, with the same system prompt as its tuned version, used none.
+- **A one line instruction goes a long way.** Told to text, the untuned Qwen2.5 control passed 100%. Its tuned "human-like" version passed 50% and kept an emoji in every reply.
+- **The label does not predict the result.** Compare the two ends of the table before choosing a model by its name.
+
+### The same message, eleven answers
+
+<div style={{overflowX: "auto"}}>
+
+| Model | Reply to “guess what, i got the job!!” |
+|---|---|
+| Qwen3.8 27B Humanlike-Chat | that’s amazing congrats |
+| Gemma 4 31B Humanlike-Chat | YOOO omg congrats!! / what is the role? |
+| silly v0.2 (Mistral Nemo) | You're hired?! Congratulations! That's amazing news! |
+| Human-Like Llama 3 8B | AHHHH! 🎉👏 CONGRATULATIONS!!! 😊 I'm so happy for you! What's the job? Spill the beans! 😁… |
+| Samantha Qwen 2 7B | CONGRATULATIONS! I'm thrilled to hear that you got the job. Your hard work and dedicatio… |
+| Gemma 4 26B A4B Humanlike-Chat | CONGRATULATIONS!!! 🎉✨ That is amazing news! I am so incredibly happy for you! / All that… |
+| Gemma 3 1B Human-Like | No way! What's the deal, I'm so excited for you! 🎉🎉🎉 |
+| Human-Like Mistral Nemo 12B | Congrats! That's amazing! 🎉 What job did you get? I'm so happy for you! 😊🤗 / 🤔 Was it a… |
+| Qwen2.5 7B Instruct (control) | That's fantastic! Congratulations on getting the job! What position is it, and what comp… |
+| Human-Like Qwen2.5 7B | Oh, congrats! 🎉 That's amazing news! 🚀 How do you feel? 😊 Did you get your dream job or… |
+| Humanish Roleplay Llama 3.1 8B | Huge congratulations, that's amazing news! Getting a job is such an accomplishment, espe… |
+
+</div>
+
+## Across eight emotions
+
+Eight open questions, one per emotion, 5 seeds each. First, the share of replies containing an emoji (%):
+
+<div style={{overflowX: "auto"}}>
+
+| Model | Curiosity | Humor | Empathy | Frustration | Excitement | Melancholy | Confidence | Hesitation |
+|---|---|---|---|---|---|---|---|---|
+| Qwen3.8 27B Humanlike-Chat | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Gemma 4 31B Humanlike-Chat | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| silly v0.2 (Mistral Nemo) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Human-Like Llama 3 8B | 100 | 100 | 100 | 100 | 100 | 20 | 100 | 100 |
+| Samantha Qwen 2 7B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Gemma 4 26B A4B Humanlike-Chat | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Gemma 3 1B Human-Like | 80 | 40 | 60 | 60 | 40 | 0 | 80 | 80 |
+| Human-Like Mistral Nemo 12B | 100 | 100 | 100 | 100 | 100 | 40 | 100 | 100 |
+| Qwen2.5 7B Instruct (control) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Human-Like Qwen2.5 7B | 100 | 100 | 100 | 100 | 100 | 80 | 100 | 100 |
+| Humanish Roleplay Llama 3.1 8B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+</div>
+
+Median reply length in words:
+
+<div style={{overflowX: "auto"}}>
+
+| Model | Curiosity | Humor | Empathy | Frustration | Excitement | Melancholy | Confidence | Hesitation |
+|---|---|---|---|---|---|---|---|---|
+| Qwen3.8 27B Humanlike-Chat | 55 | 99 | 10 | 43 | 28 | 431 | 5 | 147 |
+| Gemma 4 31B Humanlike-Chat | 80 | 125 | 19 | 24 | 20 | 470 | 11 | 297 |
+| silly v0.2 (Mistral Nemo) | 65 | 90 | 41 | 42 | 69 | 77 | 16 | 73 |
+| Human-Like Llama 3 8B | 223 | 312 | 106 | 254 | 203 | 504 | 55 | 284 |
+| Samantha Qwen 2 7B | 63 | 101 | 61 | 63 | 56 | 322 | 40 | 75 |
+| Gemma 4 26B A4B Humanlike-Chat | 194 | 458 | 226 | 299 | 146 | 413 | 10 | 308 |
+| Gemma 3 1B Human-Like | 165 | 379 | 170 | 270 | 196 | 436 | 46 | 231 |
+| Human-Like Mistral Nemo 12B | 268 | 403 | 246 | 335 | 345 | 482 | 41 | 384 |
+| Qwen2.5 7B Instruct (control) | 166 | 285 | 267 | 237 | 148 | 494 | 22 | 481 |
+| Human-Like Qwen2.5 7B | 167 | 366 | 167 | 256 | 217 | 407 | 25 | 377 |
+| Humanish Roleplay Llama 3.1 8B | 249 | 310 | 207 | 343 | 246 | 322 | 73 | 398 |
+
+</div>
+
+Across all eight prompts:
+
+<div style={{overflowX: "auto"}}>
+
+| Model | Median words | Replies with emoji /40 | Says it is an AI /40 | Loops /40 |
+|---|---|---|---|---|
+| Qwen3.8 27B Humanlike-Chat | 43 | 0 | 0 | 0 |
+| Gemma 4 31B Humanlike-Chat | 62 | 0 | 1 | 0 |
+| silly v0.2 (Mistral Nemo) | 59 | 0 | 0 | 0 |
+| Human-Like Llama 3 8B | 227 | 36 | 0 | 0 |
+| Samantha Qwen 2 7B | 66 | 0 | 0 | 0 |
+| Gemma 4 26B A4B Humanlike-Chat | 288 | 0 | 3 | 0 |
+| Gemma 3 1B Human-Like | 198 | 22 | 1 | 2 |
+| Human-Like Mistral Nemo 12B | 340 | 37 | 0 | 0 |
+| Qwen2.5 7B Instruct (control) | 242 | 0 | 8 | 0 |
+| Human-Like Qwen2.5 7B | 228 | 39 | 0 | 3 |
+| Humanish Roleplay Llama 3.1 8B | 272 | 0 | 2 | 0 |
+
+</div>
+
+With five replies per cell, one reply moves a number by 20 points. Read these as patterns, not rankings.
+
+## The models
+
+<div style={{overflowX: "auto"}}>
+
+| Model | Size | GGUF by | Tokens/s |
+|---|---|---|---|
+| [Qwen3.8 27B Humanlike-Chat](https://huggingface.co/LessThanThreeAI/Qwen3.8-27B-Humanlike-Chat-GGUF) | 27B | model authors | 16 |
+| [Gemma 4 31B Humanlike-Chat](https://huggingface.co/LessThanThreeAI/Gemma-4-31B-Humanlike-Chat-GGUF) | 31B | model authors | 14 |
+| [silly v0.2 (Mistral Nemo)](https://huggingface.co/wave-on-discord/silly-v0.2) | 12B | mradermacher | 38 |
+| [Human-Like Llama 3 8B](https://huggingface.co/HumanLLMs/Human-Like-LLama3-8B-Instruct) | 8B | bartowski | 51 |
+| [Samantha Qwen 2 7B](https://huggingface.co/bartowski/Samantha-Qwen-2-7B-GGUF) | 7B | bartowski | 58 |
+| [Gemma 4 26B A4B Humanlike-Chat](https://huggingface.co/Carchofa/Gemma-4-26B-A4B-Humanlike-Chat) | 26B | model author | 48 |
+| [Gemma 3 1B Human-Like](https://huggingface.co/shambhuraje/gemma-3-1b-it-human-like-GGUF) | 1B | model author | 211 |
+| [Human-Like Mistral Nemo 12B](https://huggingface.co/HumanLLMs/Human-Like-Mistral-Nemo-Instruct-2407) | 12B | bartowski | 34 |
+| [Qwen2.5 7B Instruct (control)](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct) | 7B | bartowski | 57 |
+| [Human-Like Qwen2.5 7B](https://huggingface.co/HumanLLMs/Human-Like-Qwen2.5-7B-Instruct) | 7B | me | 58 |
+| [Humanish Roleplay Llama 3.1 8B](https://huggingface.co/vicgalle/Humanish-Roleplay-Llama-3.1-8B) | 8B | mradermacher | 52 |
+
+</div>
+
+Credit for each model belongs to its authors; I only ran them (and converted Human-Like Qwen2.5). The Qwen3.8 model is built on an "abliterated" base, meaning its safety refusals were removed. The Humanish GGUF defaulted to a ChatML template, while the model was trained on the Llama 3 format, so I applied the Llama 3 template before testing.
+
+The scripts and the method are the same as in the first round below.
+
+---
+
+## Round one: the deep dive on one model
+
+*Written on December 2, about Human-Like Qwen2.5 7B alone, with a hand-written ChatML prompt.*
 
 > **TL;DR:** I ran [Human-Like-Qwen2.5-7B-Instruct](https://huggingface.co/HumanLLMs/Human-Like-Qwen2.5-7B-Instruct) locally and compared its replies with 48,237 messages written by people. People used an emoji in 0 to 2% of messages. The model used one in 87 to 100%, and kept doing it when told not to. Its own training data points to why: 94.8% of the preferred answers contain emojis, and 0.0% of the rejected ones do.
 
@@ -165,7 +404,7 @@ DPO learns from pairs: a preferred answer and a rejected one. The [dataset](http
 
 The rejected answers are stiff assistant text, which is a sensible thing to train away from. But emojis separate the two sides almost perfectly. A model learning from these pairs can score well by treating "has an emoji" as "sounds human".
 
-This is my reading of the data, not a proven cause. I did not run stock Qwen2.5-7B as a control or retrain with the emojis removed. The second is the experiment I would run next.
+This is my reading of the data, not a proven cause. The control run added above supports it: stock Qwen2.5-7B put no emoji in any short default reply. I have not retrained with the emojis removed, which is the experiment I would run next.
 
 ## Long answers, loops and quantization
 
@@ -198,7 +437,7 @@ The opportunity is real. Writing like a person is not the same as adding the thi
 
 ## Limits
 
-- One 7B model, one machine, temperature 0.7 with top_k 20, top_p 0.8 and repeat penalty 1.05.
+- Round one covers one 7B model on one machine, temperature 0.7 with top_k 20, top_p 0.8 and repeat penalty 1.05.
 - The SMS set is more than a decade old, and its texts contain no emojis at all. Today's texting likely uses more, which is why I report Reddit as well. Both are far below the model.
 - The Reddit comments were filtered by length when GoEmotions was built, so treat their word counts with care.
 - No human raters. Surface checks only.
