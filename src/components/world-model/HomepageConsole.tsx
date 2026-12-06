@@ -48,6 +48,7 @@ const systems: Row[] = [
   { tag: "subagent-fleet", title: "Local compute control plane", note: "Routes coding-agent subagents across local Ollama machines with health checks, warmup and a live dashboard.", href: "/subagent-fleet-local-ai-compute-control-plane", year: "" },
   { tag: "quecto", title: "Minimal Rust coding-agent harness", note: "A ~1.3 MB synchronous core with two direct dependencies, SQLite-backed sessions and an approval-gated sandbox.", href: "/quecto/", year: "" },
   { tag: "awesome-agentic-memory", title: "Map of agent memory frameworks", note: "mem0, Letta, Zep, A-MEM and others compared by memory type, backend and MCP support.", href: "/awesome-agentic-memory/", year: "" },
+  { tag: "graphtory", title: "Agent task graphs you can trust", note: "Plans as code on Temporal: human-in-the-loop approval gates, cached agent steps, and a verify-before-PASS contract. Python.", href: "/graphtory/", year: "" },
 ]
 
 const stats = [
