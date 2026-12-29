@@ -49,6 +49,7 @@ const systems: Row[] = [
   { tag: "quecto", title: "Minimal Rust coding-agent harness", note: "A ~1.3 MB synchronous core with two direct dependencies, SQLite-backed sessions and an approval-gated sandbox.", href: "/quecto/", year: "" },
   { tag: "awesome-agentic-memory", title: "Map of agent memory frameworks", note: "mem0, Letta, Zep, A-MEM and others compared by memory type, backend and MCP support.", href: "/awesome-agentic-memory/", year: "" },
   { tag: "graphtory", title: "Agent task graphs you can trust", note: "Plans as code on Temporal: human-in-the-loop approval gates, cached agent steps, and a verify-before-PASS contract. Python.", href: "/graphtory/", year: "" },
+  { tag: "and-then", title: "A Mac writing app that listens", note: "Point of view, fact checks and questions on a keypress, your story drawn as a comic strip, and an MCP server so agents can work in the margin. Swift.", href: "/and-then/", year: "" },
 ]
 
 const stats = [

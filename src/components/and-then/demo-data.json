@@ -1,0 +1,2726 @@
+[
+ {
+  "id": "ferry",
+  "title": "The last ferry",
+  "kind": "story",
+  "left": "Left on Tuesday",
+  "text": "The ferry did not run after nine, so Kunju rowed. It was June of 1961 and the rain had not stopped since the feast of Saint Anthony. His mother sat in the bow with the radio in her lap, wrapped in two towels, as if it were a child with a fever.\n\n\"He will say he never asked for it back,\" she said.\n\nKunju said nothing. He had carried the radio down to the jetty himself, and it was lighter than he remembered.\n\nHalfway across she unwrapped one corner and put her ear to it. There was no battery in it. There had not been one for two years. She listened anyway, her mouth a little open, while the rain ran off the brim of his hat and onto the oars.\n\n\"Anything?\" he asked.\n\n\"Be quiet,\" said his mother. \"It is the news.\"\n\nOn the far bank a lamp moved along the wall of his uncle's house, stopped, and went out.",
+  "film": "/and-then/reel-ferry.mp4",
+  "ask": "What would the ferryman's boat be called there?",
+  "word": "fever",
+  "lenses": {
+   "question": {
+    "headline": "One question",
+    "items": [
+     {
+      "label": "",
+      "text": "What was the last thing Kunju's mother heard on the radio before the battery came out two years ago?"
+     }
+    ]
+   },
+   "reader": {
+    "headline": "First reader",
+    "items": [
+     {
+      "label": "Leaned in",
+      "text": "\"There was no battery in it\" sharpened me, then \"It is the news\" did it again. I couldn't tell if she was joking, and I wanted to know."
+     },
+     {
+      "label": "Drifted",
+      "text": "I slipped briefly at \"the brim of his hat\". I was watching her listen, and had to work out that \"his\" meant Kunju."
+     },
+     {
+      "label": "Expecting",
+      "text": "I think the uncle saw them and put the lamp out himself. I want to know why the radio is going back now, after two years without a battery."
+     }
+    ]
+   },
+   "factcheck": {
+    "headline": "All 3 hold",
+    "items": [
+     {
+      "label": "A riverside family owned a battery radio by about 1959.",
+      "text": "Battery sets were the usual kind in India where there was no mains power. They were uncommon, often one or two families to a village, and needed a licence.",
+      "verdict": "holds",
+      "sources": [
+       {
+        "url": "https://content.time.com/time/magazine/article/0,9171,884136,00.html",
+        "title": "Time magazine on radio in India"
+       },
+       {
+        "url": "https://www.tribuneindia.com/news/musings/when-radio-ruled-the-roost",
+        "title": "When radio ruled the roost"
+       }
+      ]
+     },
+     {
+      "label": "Rain fell for days on end in June 1961.",
+      "text": "If this is Kerala, as Kunju's name suggests, the start of the 1961 monsoon brought exceptionally heavy rain. The Periyar and other rivers flooded. No day-by-day record for June turned up.",
+      "verdict": "holds",
+      "sources": [
+       {
+        "url": "https://eparlib.nic.in/bitstream/123456789/902634/1/02_XIV_07-08-1961_p110_p111_PII.pdf",
+        "title": "Parliamentary statement on floods, 7 August 1961"
+       }
+      ]
+     },
+     {
+      "label": "The feast of Saint Anthony falls before this June night.",
+      "text": "The feast of Saint Anthony of Padua is 13 June, so the crossing has to be in the second half of the month or close to it.",
+      "verdict": "holds",
+      "sources": [
+       {
+        "url": "https://ebsco.com/research-starters/history/feast-st-anthony-padua",
+        "title": "Feast of St. Anthony of Padua"
+       }
+      ]
+     }
+    ]
+   },
+   "pov": {
+    "others": [
+     "his uncle"
+    ],
+    "headline": "His mother",
+    "items": [
+     {
+      "label": "His mother",
+      "text": "\"Anything?\" he asked, and stopped rowing to ask it, so that the boat began to slide downstream. She told him to be quiet. The cloth of the radio was cold against her ear and smelled of the cupboard. He was looking at her the way he looked at the roof when it leaked. Behind his hat a lamp was moving along her brother's wall. She watched it go out, and folded the towel back over the corner."
+     }
+    ]
+   },
+   "extend": {
+    "headline": "Three ways on",
+    "items": [
+     {
+      "text": "Stay with her ear against the radio: what news does she hear in it, and how long has Kunju known she does this?",
+      "label": "Her dead radio news"
+     },
+     {
+      "text": "Go with the lamp: someone in his uncle's house saw the boat coming, so let Kunju find out who it was and why.",
+      "label": "Who put it out"
+     },
+     {
+      "text": "Leave the river for the day two years ago when the battery ran out, and see who decided not to buy another.",
+      "label": "When the battery died"
+     }
+    ]
+   },
+   "ask": {
+    "headline": "What would the ferryman's boat be called there?",
+    "items": [
+     {
+      "text": "If this is Kerala, as Kunju's name and the June rain suggest, a vallam. The ferry version is a kadathuvallam, from kadathu, a crossing, and the ferryman is a kadathukaran. Vanchi is also common, especially around Kochi and further south, and thoni is more usual in the north. I'm less sure of the exact regional lines, so check with someone from the place you have in mind.",
+      "label": ""
+     }
+    ]
+   }
+  },
+  "panels": [
+   {
+    "quote": "Halfway across she unwrapped one corner and put her ear to it.",
+    "art": [
+     {
+      "style": "Gouache",
+      "file": "/and-then/crossing.webp",
+      "alt": "In a rowing boat on dark rainy water, an old woman rests her ear on the bare corner of a towel-wrapped radio in her lap while her son rows behind her, his back to us and rain running off his hat."
+     }
+    ]
+   },
+   {
+    "quote": "\"Be quiet,\" said his mother. \"It is the news.\"",
+    "art": [
+     {
+      "style": "Midnight Ink",
+      "file": "/and-then/midnight-ink.webp",
+      "alt": "In a small boat in night rain, a mother presses her ear to the bared corner of a towel-wrapped radio while her son rows behind her and a lamp burns at a house on the far bank."
+     },
+     {
+      "style": "Gouache",
+      "file": "/and-then/gouache.webp",
+      "alt": "In a rowing boat at night in the rain, an old woman presses her ear to a towel-wrapped radio while her son rows, and a lamp glows at a house on the far bank."
+     },
+     {
+      "style": "Paper Theatre",
+      "file": "/and-then/paper-theatre.webp",
+      "alt": "In a rowing boat on dark water in the rain, a woman rests her ear on a radio half wrapped in towels while her son rows, and a lamp shines at a house on the far bank."
+     }
+    ]
+   }
+  ],
+  "story": {
+   "groups": [
+    {
+     "title": "People",
+     "items": [
+      {
+       "name": "Kunju",
+       "line": "Rows his mother across the water at night"
+      },
+      {
+       "name": "Kunju's mother",
+       "line": "Kunju's mother, carries the radio across, name unknown"
+      },
+      {
+       "name": "Kunju's uncle",
+       "line": "Kunju's uncle, has a house on the far bank"
+      }
+     ]
+    },
+    {
+     "title": "Things",
+     "items": [
+      {
+       "name": "The radio",
+       "line": "A radio without a battery for two years"
+      }
+     ]
+    }
+   ],
+   "events": [
+    {
+     "text": "Kunju rows his mother and the radio across the water in the rain.",
+     "quote": "The ferry did not run after nine, so Kunju rowed."
+    },
+    {
+     "text": "She listens to the dead radio and says it is the news.",
+     "quote": "Be quiet,\" said his mother. \"It is the news."
+    },
+    {
+     "text": "The radio is lighter than Kunju remembers.",
+     "quote": "it was lighter than he remembered"
+    },
+    {
+     "text": "Kunju is the son of the woman in the bow.",
+     "quote": "His mother sat in the bow"
+    },
+    {
+     "text": "Kunju's mother holds the radio like a sick child.",
+     "quote": "as if it were a child with a fever"
+    }
+   ],
+   "questions": [
+    {
+     "text": "Why does the radio have to go across on this night?",
+     "quote": "The ferry did not run after nine, so Kunju rowed."
+    },
+    {
+     "text": "Why does the lamp at the uncle's house go out as they cross?",
+     "quote": "a lamp moved along the wall of his uncle's house, stopped, and went out"
+    }
+   ],
+   "guesses": [
+    {
+     "text": "The radio possibly belongs to Kunju's uncle, and they may be taking it back to him.",
+     "quote": "He will say he never asked for it back"
+    }
+   ]
+  },
+  "words": {
+   "across": [
+    {
+     "kind": "adverb",
+     "meaning": "to the opposite side",
+     "like": []
+    },
+    {
+     "kind": "adverb",
+     "meaning": "transversely",
+     "like": [
+      "crosswise",
+      "crossways"
+     ]
+    }
+   ],
+   "after": [
+    {
+     "kind": "adjective",
+     "meaning": "located farther aft",
+     "like": [
+      "aft"
+     ]
+    },
+    {
+     "kind": "adverb",
+     "meaning": "happening at a time subsequent to a reference time",
+     "like": [
+      "subsequently",
+      "later",
+      "afterwards",
+      "afterward"
+     ]
+    }
+   ],
+   "along": [
+    {
+     "kind": "adverb",
+     "meaning": "with a forward motion",
+     "like": [
+      "on"
+     ]
+    },
+    {
+     "kind": "adverb",
+     "meaning": "in accompaniment or as a companion",
+     "like": []
+    }
+   ],
+   "anyway": [
+    {
+     "kind": "adverb",
+     "meaning": "used to indicate that a statement explains or supports a previous statement",
+     "like": [
+      "anyhow",
+      "anyways",
+      "in any case",
+      "at any rate"
+     ]
+    },
+    {
+     "kind": "adverb",
+     "meaning": "in any way whatsoever",
+     "like": [
+      "anyhow"
+     ]
+    }
+   ],
+   "asked": [
+    {
+     "kind": "verb",
+     "meaning": "make a request or demand for something to somebody",
+     "like": []
+    },
+    {
+     "kind": "verb",
+     "meaning": "direct or put; seek an answer to",
+     "like": [
+      "inquire",
+      "enquire"
+     ]
+    }
+   ],
+   "back": [
+    {
+     "kind": "noun",
+     "meaning": "the posterior part of a human (or animal) body from the neck to the end of the spine",
+     "like": [
+      "dorsum"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "the side that goes last or is not normally seen",
+     "like": [
+      "rear"
+     ]
+    }
+   ],
+   "bank": [
+    {
+     "kind": "noun",
+     "meaning": "sloping land (especially the slope beside a body of water)",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "a financial institution that accepts deposits and channels the money into lending activities",
+     "like": [
+      "depository financial institution",
+      "banking concern",
+      "banking company"
+     ]
+    }
+   ],
+   "battery": [
+    {
+     "kind": "noun",
+     "meaning": "group of guns or missile launchers operated together at one place",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "a device that produces electricity; may have several primary or secondary cells arranged in parallel or series",
+     "like": [
+      "electric battery"
+     ]
+    }
+   ],
+   "been": [
+    {
+     "kind": "verb",
+     "meaning": "have the quality of being; (copula, used with an adjective or a predicate noun)",
+     "like": [
+      "trend"
+     ]
+    },
+    {
+     "kind": "verb",
+     "meaning": "be identical to; be someone or something",
+     "like": []
+    }
+   ],
+   "bow": [
+    {
+     "kind": "noun",
+     "meaning": "a knot with two loops and loose ends; used to tie shoelaces",
+     "like": [
+      "bowknot"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "a slightly curved piece of resilient wood with taut horsehair strands; used in playing certain stringed instruments",
+     "like": []
+    }
+   ],
+   "brim": [
+    {
+     "kind": "noun",
+     "meaning": "the top edge of a vessel or other container",
+     "like": [
+      "rim",
+      "lip"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "a circular projection that sticks outward from the crown of a hat",
+     "like": []
+    }
+   ],
+   "carried": [
+    {
+     "kind": "noun",
+     "meaning": "the act of carrying something",
+     "like": []
+    },
+    {
+     "kind": "verb",
+     "meaning": "move while supporting, either in a vehicle or in one's hands or on one's body",
+     "like": [
+      "transport"
+     ]
+    }
+   ],
+   "child": [
+    {
+     "kind": "noun",
+     "meaning": "a young person of either sex",
+     "like": [
+      "kid",
+      "youngster",
+      "minor",
+      "shaver"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "a human offspring (son or daughter) of any age",
+     "like": [
+      "kid"
+     ]
+    }
+   ],
+   "corner": [
+    {
+     "kind": "noun",
+     "meaning": "a place off to the side of an area",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "the point where two lines meet or intersect",
+     "like": []
+    }
+   ],
+   "down": [
+    {
+     "kind": "noun",
+     "meaning": "soft fine feathers",
+     "like": [
+      "down feather"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "(American football) a complete play to advance the football",
+     "like": []
+    }
+   ],
+   "feast": [
+    {
+     "kind": "noun",
+     "meaning": "a ceremonial dinner party for many people",
+     "like": [
+      "banquet"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "something experienced with great delight",
+     "like": []
+    }
+   ],
+   "ferry": [
+    {
+     "kind": "noun",
+     "meaning": "a boat that transports people or vehicles across a body of water and operates on a regular schedule",
+     "like": [
+      "ferryboat"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "transport by boat or aircraft",
+     "like": [
+      "ferrying"
+     ]
+    }
+   ],
+   "fever": [
+    {
+     "kind": "noun",
+     "meaning": "a rise in the temperature of the body; frequently a symptom of infection",
+     "like": [
+      "febrility",
+      "febricity",
+      "pyrexia",
+      "feverishness"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "a state of nervous excitement",
+     "like": []
+    }
+   ],
+   "halfway": [
+    {
+     "kind": "adjective",
+     "meaning": "equally distant from the extremes",
+     "like": [
+      "center",
+      "middle",
+      "midway",
+      "centre"
+     ]
+    },
+    {
+     "kind": "adjective",
+     "meaning": "at a point midway between two extremes",
+     "like": [
+      "intermediate"
+     ]
+    }
+   ],
+   "house": [
+    {
+     "kind": "noun",
+     "meaning": "a dwelling that serves as living quarters for one or more families",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "the members of a business organization that owns or operates one or more establishments",
+     "like": [
+      "firm",
+      "business firm"
+     ]
+    }
+   ],
+   "jetty": [
+    {
+     "kind": "noun",
+     "meaning": "a protective structure of stone or concrete; extends from shore into the water to prevent a beach from washing away",
+     "like": [
+      "breakwater",
+      "groin",
+      "groyne",
+      "mole"
+     ]
+    }
+   ],
+   "june": [
+    {
+     "kind": "noun",
+     "meaning": "the month following May and preceding July",
+     "like": []
+    }
+   ],
+   "lamp": [
+    {
+     "kind": "noun",
+     "meaning": "an artificial source of visible illumination",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "a piece of furniture holding one or more electric light bulbs",
+     "like": []
+    }
+   ],
+   "lighter": [
+    {
+     "kind": "noun",
+     "meaning": "a substance used to ignite or kindle a fire",
+     "like": [
+      "igniter",
+      "ignitor"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "a device for lighting or igniting fuel or charges or fires",
+     "like": [
+      "light",
+      "igniter",
+      "ignitor"
+     ]
+    }
+   ],
+   "listened": [
+    {
+     "kind": "verb",
+     "meaning": "hear with intention",
+     "like": []
+    },
+    {
+     "kind": "verb",
+     "meaning": "listen and pay attention",
+     "like": [
+      "hear",
+      "take heed"
+     ]
+    }
+   ],
+   "little": [
+    {
+     "kind": "noun",
+     "meaning": "a small amount or duration",
+     "like": []
+    },
+    {
+     "kind": "adjective",
+     "meaning": "limited or below average in number or quantity or magnitude or extent",
+     "like": [
+      "small",
+      "atomic",
+      "subatomic",
+      "bantam"
+     ]
+    }
+   ],
+   "mother": [
+    {
+     "kind": "noun",
+     "meaning": "a woman who has given birth to a child (also used as a term of address to your mother)",
+     "like": [
+      "female parent"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "a stringy slimy substance consisting of yeast cells and bacteria; forms during fermentation and is added to cider or wine to produce vinegar",
+     "like": []
+    }
+   ],
+   "mouth": [
+    {
+     "kind": "noun",
+     "meaning": "the opening through which food is taken in and vocalizations emerge",
+     "like": [
+      "oral cavity",
+      "oral fissure",
+      "rima oris"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "the externally visible part of the oral cavity on the face and the system of organs surrounding the opening",
+     "like": []
+    }
+   ],
+   "moved": [
+    {
+     "kind": "adjective",
+     "meaning": "being excited or provoked to the expression of an emotion",
+     "like": [
+      "affected",
+      "stirred",
+      "touched",
+      "sick"
+     ]
+    },
+    {
+     "kind": "verb",
+     "meaning": "change location; move, travel, or proceed, also metaphorically",
+     "like": [
+      "travel",
+      "go",
+      "locomote",
+      "displace"
+     ]
+    }
+   ],
+   "never": [
+    {
+     "kind": "adverb",
+     "meaning": "not at all; certainly not; not in any circumstances; not ever; at no time in the past or future",
+     "like": [
+      "ne'er"
+     ]
+    }
+   ],
+   "news": [
+    {
+     "kind": "noun",
+     "meaning": "information about recent and important events",
+     "like": [
+      "intelligence",
+      "tidings",
+      "word"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "information reported in a newspaper or news magazine",
+     "like": []
+    }
+   ],
+   "nine": [
+    {
+     "kind": "noun",
+     "meaning": "the cardinal number that is the sum of eight and one",
+     "like": [
+      "9",
+      "IX",
+      "niner",
+      "Nina from Carolina"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "a team of professional baseball players who play and travel together",
+     "like": [
+      "baseball club",
+      "ball club",
+      "club"
+     ]
+    }
+   ],
+   "nothing": [
+    {
+     "kind": "noun",
+     "meaning": "a quantity of no importance; thing (object:), singular, negative pronoun; pronoun, thing, singular; quantifier: negative existential",
+     "like": [
+      "nil",
+      "nix",
+      "nada",
+      "null"
+     ]
+    },
+    {
+     "kind": "adverb",
+     "meaning": "in no respect; to no degree",
+     "like": []
+    }
+   ],
+   "oars": [
+    {
+     "kind": "noun",
+     "meaning": "an implement used to propel or steer a boat",
+     "like": []
+    }
+   ],
+   "open": [
+    {
+     "kind": "noun",
+     "meaning": "a clear or unobstructed space or expanse of land or water",
+     "like": [
+      "clear"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "where the air is unconfined",
+     "like": [
+      "outdoors",
+      "out-of-doors",
+      "open air"
+     ]
+    }
+   ],
+   "quiet": [
+    {
+     "kind": "noun",
+     "meaning": "a period of calm weather",
+     "like": [
+      "lull"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "an untroubled state; free from disturbances",
+     "like": [
+      "tranquillity",
+      "tranquility"
+     ]
+    }
+   ],
+   "radio": [
+    {
+     "kind": "noun",
+     "meaning": "medium for communication",
+     "like": [
+      "radiocommunication",
+      "wireless"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "an electronic receiver that detects and demodulates and amplifies transmitted signals",
+     "like": [
+      "radio receiver",
+      "receiving set",
+      "radio set",
+      "tuner"
+     ]
+    }
+   ],
+   "rain": [
+    {
+     "kind": "noun",
+     "meaning": "water falling in drops from vapor condensed in the atmosphere",
+     "like": [
+      "rainfall"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "drops of fresh water that fall as precipitation from clouds",
+     "like": [
+      "rainwater"
+     ]
+    }
+   ],
+   "remembered": [
+    {
+     "kind": "verb",
+     "meaning": "recall knowledge from memory; have a recollection",
+     "like": [
+      "retrieve",
+      "recall",
+      "call back",
+      "call up"
+     ]
+    },
+    {
+     "kind": "verb",
+     "meaning": "keep in mind for attention or consideration",
+     "like": [
+      "think of"
+     ]
+    }
+   ],
+   "rowed": [
+    {
+     "kind": "noun",
+     "meaning": "an arrangement of objects or people side by side in a line",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "a long continuous strip (usually running horizontally)",
+     "like": []
+    }
+   ],
+   "said": [
+    {
+     "kind": "adjective",
+     "meaning": "being the one previously mentioned or spoken of",
+     "like": [
+      "aforesaid",
+      "aforementioned",
+      "same"
+     ]
+    },
+    {
+     "kind": "verb",
+     "meaning": "express in words",
+     "like": [
+      "state",
+      "tell"
+     ]
+    }
+   ],
+   "saint": [
+    {
+     "kind": "noun",
+     "meaning": "a person who has died and has been declared a saint by canonization",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "a person of exceptional holiness",
+     "like": [
+      "holy person",
+      "angel"
+     ]
+    }
+   ],
+   "stopped": [
+    {
+     "kind": "adjective",
+     "meaning": "(of a nose) blocked",
+     "like": [
+      "stopped-up",
+      "stopped up",
+      "obstructed"
+     ]
+    },
+    {
+     "kind": "verb",
+     "meaning": "come to a halt, stop moving",
+     "like": [
+      "halt"
+     ]
+    }
+   ],
+   "there": [
+    {
+     "kind": "noun",
+     "meaning": "a location other than here; that place; location, medial pronoun; demonstrative pronoun, location; quantifier: demonstrative determiner, distal; demonstrative pronoun, location; quantifier: demonstrative determiner, singular, distal",
+     "like": []
+    },
+    {
+     "kind": "adverb",
+     "meaning": "in or at that place or location",
+     "like": []
+    }
+   ],
+   "towels": [
+    {
+     "kind": "noun",
+     "meaning": "a rectangular piece of absorbent cloth (or paper) for drying or wiping",
+     "like": []
+    },
+    {
+     "kind": "verb",
+     "meaning": "wipe with a towel",
+     "like": []
+    }
+   ],
+   "uncle": [
+    {
+     "kind": "noun",
+     "meaning": "the brother of your father or mother; the husband of your aunt",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "a source of help and advice and encouragement",
+     "like": []
+    }
+   ],
+   "unwrapped": [
+    {
+     "kind": "adjective",
+     "meaning": "not yet wrapped or having the wrapping removed",
+     "like": []
+    },
+    {
+     "kind": "verb",
+     "meaning": "remove the outer cover or wrapping of",
+     "like": [
+      "undo"
+     ]
+    }
+   ],
+   "wall": [
+    {
+     "kind": "noun",
+     "meaning": "an architectural partition with a height and length greater than its thickness; used to divide or enclose an area or to support another structure",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "anything that suggests a wall in structure or function or effect",
+     "like": []
+    }
+   ],
+   "went": [
+    {
+     "kind": "noun",
+     "meaning": "a time period for working (after which you will be relieved by someone else)",
+     "like": [
+      "spell",
+      "tour",
+      "turn"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "street names for methylenedioxymethamphetamine",
+     "like": [
+      "Adam",
+      "ecstasy",
+      "XTC",
+      "disco biscuit"
+     ]
+    }
+   ],
+   "were": [
+    {
+     "kind": "verb",
+     "meaning": "have the quality of being; (copula, used with an adjective or a predicate noun)",
+     "like": [
+      "trend"
+     ]
+    },
+    {
+     "kind": "verb",
+     "meaning": "be identical to; be someone or something",
+     "like": []
+    }
+   ],
+   "while": [
+    {
+     "kind": "noun",
+     "meaning": "a period of indeterminate length (usually short) marked by some action or condition",
+     "like": [
+      "piece",
+      "spell",
+      "patch"
+     ]
+    }
+   ],
+   "will": [
+    {
+     "kind": "noun",
+     "meaning": "the capability of conscious choice and decision and intention",
+     "like": [
+      "volition"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "a fixed and persistent intent or purpose",
+     "like": []
+    }
+   ],
+   "wrapped": [
+    {
+     "kind": "adjective",
+     "meaning": "covered with or as if with clothes or a wrap or cloak",
+     "like": [
+      "cloaked",
+      "clothed",
+      "draped",
+      "mantled"
+     ]
+    },
+    {
+     "kind": "adjective",
+     "meaning": "giving or marked by complete attention to",
+     "like": [
+      "captive",
+      "absorbed",
+      "engrossed",
+      "enwrapped"
+     ]
+    }
+   ],
+   "years": [
+    {
+     "kind": "noun",
+     "meaning": "a late time of life",
+     "like": [
+      "old age",
+      "age",
+      "eld",
+      "geezerhood"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "a prolonged period of time",
+     "like": [
+      "long time",
+      "age"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "wash",
+  "title": "Service wash",
+  "kind": "screenplay",
+  "left": "Left on Sunday",
+  "text": "INT. LAUNDERETTE - NIGHT\n\nEleven machines, one of them running. DENIZ, 60s, in a security guard's jacket, sits with his shoes beside him, watching it turn.\n\nThe door bangs. ANSA, 19, soaked, a wedding dress bundled under one arm, looks for a free machine as if they were not all free.\n\nDENIZ\nNot that one. That one eats.\n\nShe puts the dress in the one next to his. It does not fit. She pushes it with her knee.\n\nANSA\nDo you have a pound?\n\nDENIZ\nIs it blood?\n\nANSA\nBeetroot.\n\nHe finds a coin in one of his shoes.",
+  "film": "/and-then/reel-wash.mp4",
+  "ask": "Would beetroot wash out of a wedding dress?",
+  "word": "launderette",
+  "lenses": {
+   "extend": {
+    "headline": "Three ways on",
+    "items": [
+     {
+      "label": "Coins in the shoe",
+      "text": "Stay with Deniz's shoes on the floor: what else does he keep in them, and does Ansa see it?"
+     },
+     {
+      "label": "His machine stops",
+      "text": "Let the one running machine finish, so Deniz has to open it in front of her: what has he been washing?"
+     },
+     {
+      "label": "Back to the beetroot",
+      "text": "Leave for the room where the beetroot hit the dress, earlier that day: who was wearing it, and who was holding the bowl?"
+     }
+    ]
+   },
+   "reader": {
+    "headline": "First reader",
+    "items": [
+     {
+      "label": "Leaned in",
+      "text": "\"Is it blood?\" got me, because Deniz asked it instead of answering about the pound. Then \"Beetroot\" came so fast I only half believed Ansa."
+     },
+     {
+      "label": "Drifted",
+      "text": "I snagged briefly on \"as if they were not all free\", because I had just read that one machine was running."
+     },
+     {
+      "label": "Expecting",
+      "text": "I want to know whose wedding dress it is and whether the stain is beetroot. I also want to know what Deniz is washing with his shoes off."
+     }
+    ]
+   },
+   "factcheck": {
+    "headline": "Nothing to check here",
+    "items": [
+     {
+      "label": "",
+      "text": "Ansa coming in soaked with a wedding dress under her arm is all invented, with no outside fact to test."
+     }
+    ]
+   },
+   "ask": {
+    "headline": "Would beetroot wash out of a wedding dress?",
+    "items": [
+     {
+      "label": "",
+      "text": "Often, if it's fresh and rinsed in cold water first. One hot launderette cycle would more likely leave a pink or brownish mark, and heat can help set it. Polyester gives it up more easily than silk or cotton, and silk could be ruined by the machine anyway. Beetroot fades to pink in water, so Deniz could see pink suds through the door. Blood can tint the water pink too, so his question could stay open."
+     }
+    ]
+   },
+   "pov": {
+    "others": [
+     "Ansa"
+    ],
+    "headline": "Deniz",
+    "items": [
+     {
+      "label": "Deniz",
+      "text": "Deniz keeps his eyes on his own wash until the door bangs. Water runs off her onto the floor. He draws his shoes in, clear of it.\n\nShe stops at the bad machine. He points her off it.\n\nWhite cloth goes in beside him, yards of it. Her knee shoves. A red stain folds past the rim, and he leans to see it.\n\nDENIZ\nIs it blood?\n\nANSA\nBeetroot.\n\nHe looks at her hands, then tips a shoe until a coin slides to the heel."
+     }
+    ]
+   },
+   "question": {
+    "headline": "One question",
+    "items": [
+     {
+      "label": "",
+      "text": "What is in the machine Deniz is watching, that he sits beside it at night with his shoes off?"
+     }
+    ]
+   }
+  },
+  "panels": [
+   {
+    "quote": "It does not fit. She pushes it with her knee.",
+    "art": [
+     {
+      "style": "Saturday Cartoon",
+      "file": "/and-then/saturday-cartoon.webp",
+      "alt": "In a launderette at night, a soaked young woman rams a beetroot-stained wedding dress into a washing machine with her knee while an older security guard in socks watches from the bench."
+     },
+     {
+      "style": "Storyboard",
+      "file": "/and-then/storyboard.webp",
+      "alt": "In a launderette at night, a soaked young woman braces a hand on a washing machine and knees a stained wedding dress into it while an older guard in his socks watches from a bench."
+     }
+    ]
+   }
+  ],
+  "story": {
+   "groups": [
+    {
+     "title": "People",
+     "items": [
+      {
+       "name": "Deniz",
+       "line": "Man in his 60s in a security guard's jacket"
+      },
+      {
+       "name": "Ansa",
+       "line": "19, arrives soaked at the launderette with a wedding dress"
+      }
+     ]
+    },
+    {
+     "title": "Places",
+     "items": [
+      {
+       "name": "Launderette",
+       "line": "Launderette with eleven machines, one of them running at night"
+      }
+     ]
+    },
+    {
+     "title": "Things",
+     "items": [
+      {
+       "name": "Wedding dress",
+       "line": "Stained dress Ansa brings to wash, owner unknown"
+      }
+     ]
+    }
+   ],
+   "events": [
+    {
+     "text": "Ansa comes in soaked and pushes a wedding dress into the machine next to Deniz's.",
+     "quote": "She puts the dress in the one next to his."
+    },
+    {
+     "text": "He keeps a coin in one of his shoes.",
+     "quote": "He finds a coin in one of his shoes."
+    },
+    {
+     "text": "Ansa says the stain on the dress is beetroot when Deniz asks if it is blood.",
+     "quote": "Beetroot."
+    }
+   ],
+   "questions": [
+    {
+     "text": "Whose wedding dress is it?"
+    }
+   ],
+   "guesses": [
+    {
+     "text": "Deniz may be a regular here, since he knows which machine ruins clothes.",
+     "quote": "Not that one. That one eats."
+    },
+    {
+     "text": "Deniz and Ansa seem to be strangers who meet here for the first time.",
+     "quote": "Do you have a pound?"
+    }
+   ]
+  },
+  "words": {
+   "bangs": [
+    {
+     "kind": "noun",
+     "meaning": "a vigorous blow",
+     "like": [
+      "knock",
+      "bash",
+      "smash",
+      "belt"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "a sudden very loud noise",
+     "like": [
+      "clap",
+      "eruption",
+      "blast",
+      "bam"
+     ]
+    }
+   ],
+   "beetroot": [
+    {
+     "kind": "noun",
+     "meaning": "beet having a massively swollen red root; widely grown for human consumption",
+     "like": [
+      "Beta vulgaris rubra"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "round red root vegetable",
+     "like": [
+      "beet"
+     ]
+    }
+   ],
+   "blood": [
+    {
+     "kind": "noun",
+     "meaning": "the fluid (red in vertebrates) that is pumped through the body by the heart and contains plasma, blood cells, and platelets",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "temperament or disposition",
+     "like": []
+    }
+   ],
+   "bundled": [
+    {
+     "kind": "noun",
+     "meaning": "a collection of things wrapped or boxed together",
+     "like": [
+      "package",
+      "packet",
+      "parcel"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "a package of several things tied together for carrying or storing",
+     "like": [
+      "sheaf"
+     ]
+    }
+   ],
+   "coin": [
+    {
+     "kind": "noun",
+     "meaning": "a flat metal piece (usually a disc) used as money",
+     "like": []
+    },
+    {
+     "kind": "verb",
+     "meaning": "make up a word or phrase",
+     "like": []
+    }
+   ],
+   "does": [
+    {
+     "kind": "noun",
+     "meaning": "mature female of mammals of which the male is called ‘buck’",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "the federal department responsible for maintaining a national energy policy of the United States; created in 1977",
+     "like": [
+      "Department of Energy",
+      "Energy Department",
+      "Energy"
+     ]
+    }
+   ],
+   "door": [
+    {
+     "kind": "noun",
+     "meaning": "a swinging or sliding barrier that will close the entrance to a room or building or vehicle",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "the entrance (the space in a wall) through which you enter or leave a room or building; the space that a door can close",
+     "like": [
+      "doorway",
+      "room access",
+      "threshold"
+     ]
+    }
+   ],
+   "dress": [
+    {
+     "kind": "noun",
+     "meaning": "a one-piece garment for a woman; has skirt and bodice",
+     "like": [
+      "frock"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "clothing of a distinctive style or for a particular occasion",
+     "like": [
+      "attire",
+      "garb"
+     ]
+    }
+   ],
+   "eats": [
+    {
+     "kind": "noun",
+     "meaning": "informal terms for a meal",
+     "like": [
+      "chow",
+      "chuck",
+      "grub"
+     ]
+    }
+   ],
+   "eleven": [
+    {
+     "kind": "noun",
+     "meaning": "the cardinal number that is the sum of ten and one",
+     "like": [
+      "11",
+      "XI"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "a team that plays football",
+     "like": [
+      "football team"
+     ]
+    }
+   ],
+   "finds": [
+    {
+     "kind": "noun",
+     "meaning": "a productive insight",
+     "like": [
+      "discovery",
+      "breakthrough"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "the act of discovering something",
+     "like": [
+      "discovery",
+      "uncovering"
+     ]
+    }
+   ],
+   "free": [
+    {
+     "kind": "noun",
+     "meaning": "people who are free",
+     "like": [
+      "free people"
+     ]
+    },
+    {
+     "kind": "verb",
+     "meaning": "grant freedom to; free from confinement",
+     "like": [
+      "liberate",
+      "release",
+      "unloose",
+      "unloosen"
+     ]
+    }
+   ],
+   "guard": [
+    {
+     "kind": "noun",
+     "meaning": "a person who keeps watch over something or someone",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "the person who lines up between the center and the tackles on the offensive line of a football team on the line of scrimmage",
+     "like": []
+    }
+   ],
+   "have": [
+    {
+     "kind": "noun",
+     "meaning": "a person who possesses great material wealth",
+     "like": [
+      "rich person",
+      "wealthy person"
+     ]
+    },
+    {
+     "kind": "verb",
+     "meaning": "have or possess, either in a concrete or an abstract sense",
+     "like": [
+      "have got",
+      "hold",
+      "feature"
+     ]
+    }
+   ],
+   "jacket": [
+    {
+     "kind": "noun",
+     "meaning": "a short coat",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "an outer wrapping or casing",
+     "like": []
+    }
+   ],
+   "knee": [
+    {
+     "kind": "noun",
+     "meaning": "hinge joint in the human leg connecting the tibia and fibula with the femur and protected in front by the patella",
+     "like": [
+      "knee joint",
+      "human knee",
+      "articulatio genus",
+      "genu"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "joint between the femur and tibia in a quadruped; corresponds to the human knee",
+     "like": [
+      "stifle"
+     ]
+    }
+   ],
+   "launderette": [
+    {
+     "kind": "noun",
+     "meaning": "a self-service laundry (service mark Laundromat) where coin-operated washing machines are available to individual customers",
+     "like": [
+      "Laundromat"
+     ]
+    }
+   ],
+   "looks": [
+    {
+     "kind": "noun",
+     "meaning": "the feelings expressed on a person's face",
+     "like": [
+      "expression",
+      "aspect",
+      "facial expression",
+      "face"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "the act of directing the eyes toward something and perceiving it visually; look",
+     "like": [
+      "looking",
+      "looking at"
+     ]
+    }
+   ],
+   "machine": [
+    {
+     "kind": "noun",
+     "meaning": "any mechanical or electrical device that transmits or modifies energy to perform or assist in the performance of human tasks",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "an efficient person",
+     "like": []
+    }
+   ],
+   "machines": [
+    {
+     "kind": "noun",
+     "meaning": "any mechanical or electrical device that transmits or modifies energy to perform or assist in the performance of human tasks",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "an efficient person",
+     "like": []
+    }
+   ],
+   "next": [
+    {
+     "kind": "adjective",
+     "meaning": "immediately following in time or order",
+     "like": [
+      "following",
+      "succeeding"
+     ]
+    },
+    {
+     "kind": "adjective",
+     "meaning": "nearest in space or position; immediately adjoining without intervening space",
+     "like": [
+      "adjacent",
+      "side by side",
+      "close"
+     ]
+    }
+   ],
+   "night": [
+    {
+     "kind": "noun",
+     "meaning": "the time after sunset and before sunrise while it is dark outside",
+     "like": [
+      "nighttime",
+      "dark"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "a period of ignorance or backwardness or gloom",
+     "like": []
+    }
+   ],
+   "pound": [
+    {
+     "kind": "noun",
+     "meaning": "16 ounces avoirdupois",
+     "like": [
+      "lb"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "the basic unit of money in Great Britain and Northern Ireland; equal to 100 pence",
+     "like": [
+      "British pound",
+      "British pound sterling",
+      "pound sterling",
+      "quid"
+     ]
+    }
+   ],
+   "pushes": [
+    {
+     "kind": "noun",
+     "meaning": "the act of applying force in order to move something away",
+     "like": [
+      "pushing"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "the force used in pushing",
+     "like": [
+      "thrust"
+     ]
+    }
+   ],
+   "puts": [
+    {
+     "kind": "noun",
+     "meaning": "the option to sell a given stock (or stock index or commodity future) at a given price before a given date",
+     "like": [
+      "put option"
+     ]
+    },
+    {
+     "kind": "verb",
+     "meaning": "put into a certain place or abstract location",
+     "like": [
+      "set",
+      "place",
+      "pose",
+      "position"
+     ]
+    }
+   ],
+   "running": [
+    {
+     "kind": "noun",
+     "meaning": "(American football) a play in which a player attempts to carry the ball through or past the opposing team",
+     "like": [
+      "run",
+      "running play",
+      "running game"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "the act of running; traveling on foot at a fast pace",
+     "like": [
+      "run"
+     ]
+    }
+   ],
+   "security": [
+    {
+     "kind": "noun",
+     "meaning": "the state of being free from danger or injury",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "defense against financial failure; financial independence",
+     "like": [
+      "protection"
+     ]
+    }
+   ],
+   "shoes": [
+    {
+     "kind": "noun",
+     "meaning": "a particular situation",
+     "like": [
+      "place"
+     ]
+    }
+   ],
+   "sits": [
+    {
+     "kind": "verb",
+     "meaning": "be in a position in which one's upper body is largely upright and supported by one's backside",
+     "like": [
+      "sit down",
+      "seat"
+     ]
+    },
+    {
+     "kind": "verb",
+     "meaning": "be around, often idly or without specific purpose",
+     "like": [
+      "sit around"
+     ]
+    }
+   ],
+   "soaked": [
+    {
+     "kind": "adjective",
+     "meaning": "very drunk",
+     "like": [
+      "besotted",
+      "blind drunk",
+      "blotto",
+      "crocked"
+     ]
+    },
+    {
+     "kind": "verb",
+     "meaning": "submerge in a liquid",
+     "like": []
+    }
+   ],
+   "turn": [
+    {
+     "kind": "noun",
+     "meaning": "a circular segment of a curve",
+     "like": [
+      "bend",
+      "crook",
+      "twist"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "the act of changing or reversing the direction of the course",
+     "like": [
+      "turning"
+     ]
+    }
+   ],
+   "under": [
+    {
+     "kind": "adjective",
+     "meaning": "located below or beneath something else",
+     "like": [
+      "nether",
+      "low"
+     ]
+    },
+    {
+     "kind": "adjective",
+     "meaning": "lower in rank, power, or authority",
+     "like": [
+      "subordinate",
+      "low-level"
+     ]
+    }
+   ],
+   "watching": [
+    {
+     "kind": "noun",
+     "meaning": "the act of observing; taking a patient look",
+     "like": [
+      "observation",
+      "observance"
+     ]
+    },
+    {
+     "kind": "verb",
+     "meaning": "look attentively",
+     "like": []
+    }
+   ],
+   "wedding": [
+    {
+     "kind": "noun",
+     "meaning": "the social event at which the ceremony of marriage is performed",
+     "like": [
+      "wedding ceremony",
+      "nuptials",
+      "hymeneals"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "the act of marrying; the nuptial ceremony",
+     "like": [
+      "marriage",
+      "marriage ceremony"
+     ]
+    }
+   ],
+   "were": [
+    {
+     "kind": "verb",
+     "meaning": "have the quality of being; (copula, used with an adjective or a predicate noun)",
+     "like": [
+      "trend"
+     ]
+    },
+    {
+     "kind": "verb",
+     "meaning": "be identical to; be someone or something",
+     "like": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "bridge",
+  "title": "A bridge made of grass",
+  "kind": "article",
+  "left": "Left in October",
+  "text": "Every spring the people of the village pull a bridge down and throw it in the river. By the next afternoon they have another.\n\nThe Q'eswachaka bridge crosses the Apurímac in Peru, and it is made of grass. Families from four communities twist ichu into cords, the cords into ropes, and the ropes into six cables as thick as a thigh. No nails are used, and no machine. The bridge is about 28 metres long and hangs some 60 metres above the water. It was added to UNESCO's list of intangible cultural heritage in 2003. I have crossed it once, badly, holding on with both hands.",
+  "film": "/and-then/reel-bridge.mp4",
+  "ask": "What is ichu?",
+  "word": "cables",
+  "lenses": {
+   "pov": {
+    "headline": "One of the family members who twist the ichu",
+    "items": [
+     {
+      "label": "One of the family members who twist the ichu",
+      "text": "The visitor crosses with both hands clamped on the ropes, looking at the water. She looks at the grass. From the bank she can see the cords inside each rope, and she knows how many it takes to make a cable as thick as a thigh. The visitor grips as if the bridge might let go. It will come down in spring, when they pull it down themselves. She watches the cables dip under each step."
+     }
+    ],
+    "others": [
+     "Someone waiting to cross next",
+     "The people of the village",
+     "Families from the other communities"
+    ]
+   },
+   "extend": {
+    "headline": "Three ways on",
+    "items": [
+     {
+      "label": "Your bad crossing",
+      "text": "Stay with both hands holding on: what did the grass feel like, and who was watching you cross so badly?"
+     },
+     {
+      "label": "Check the UNESCO year",
+      "text": "Look again at 2003: I think the listing came in 2013, so what had the four communities been doing without it?"
+     },
+     {
+      "label": "The old bridge downstream",
+      "text": "Leave the crossing and follow last year's bridge down the Apurímac: where does all that grass end up, and who sees it pass?"
+     }
+    ]
+   },
+   "question": {
+    "headline": "One question",
+    "items": [
+     {
+      "label": "",
+      "text": "When you crossed holding on with both hands, what was the person who crossed just before or after you doing with theirs?"
+     }
+    ]
+   },
+   "ask": {
+    "headline": "What is ichu?",
+    "items": [
+     {
+      "label": "",
+      "text": "Ichu is a tough, wiry bunchgrass that grows in the high Andes, usually given as Jarava ichu or Stipa ichu. The name comes from Quechua, and the word is also used loosely for similar highland grasses. People use it for thatch, rope and grazing llamas and alpacas.\n\nOne date to fix: UNESCO listed the Q'eswachaka bridge knowledge and rituals in 2013, not 2003."
+     }
+    ]
+   },
+   "factcheck": {
+    "headline": "2 of 5 look wrong",
+    "items": [
+     {
+      "label": "The bridge was added to UNESCO's intangible heritage list in 2003.",
+      "text": "It was inscribed in 2013. The listing covers the knowledge, skills and rituals of the yearly renewal, not the bridge itself.",
+      "verdict": "wrong",
+      "sources": [
+       {
+        "url": "https://ich.unesco.org/en/RL/knowledge-skills-and-rituals-related-to-the-annual-renewal-of-the-qeswachaka-bridge-00594",
+        "title": "Knowledge, skills and rituals related to the annual renewal of the Q’eswachaka bridge"
+       },
+       {
+        "url": "https://ich.unesco.org/en/Decisions/8.COM/8.22",
+        "title": "Decision of the Intergovernmental Committee: 8.COM 8.22"
+       }
+      ]
+     },
+     {
+      "label": "The bridge hangs some 60 metres above the water.",
+      "text": "Published heights run from about 15 to 30 metres. One common figure is 60 feet, about 18 metres, so the unit may have slipped.",
+      "verdict": "wrong",
+      "sources": [
+       {
+        "url": "https://atlasobscura.com/places/last-handwoven-bridge",
+        "title": "Atlas Obscura: last handwoven bridge"
+       },
+       {
+        "url": "https://trek.zone/en/peru/places/702072/queshuachaca",
+        "title": "trek.zone: Queshuachaca"
+       }
+      ]
+     },
+     {
+      "label": "No nails are used, and no machine.",
+      "text": "Accounts describe hand-braided grass, stone anchors and traditional Inca techniques. None of the sources found says outright that nails and machines are absent.",
+      "verdict": "unclear",
+      "sources": [
+       {
+        "url": "https://ich.unesco.org/en/RL/knowledge-skills-and-rituals-related-to-the-annual-renewal-of-the-qeswachaka-bridge-00594",
+        "title": "Knowledge, skills and rituals related to the annual renewal of the Q’eswachaka bridge"
+       }
+      ]
+     },
+     {
+      "label": "The bridge is about 28 metres long.",
+      "text": "About 28 metres is the usual figure. Some reports give 33 metres, and the span is remade each year.",
+      "verdict": "holds",
+      "sources": [
+       {
+        "url": "https://larepublica.pe/sociedad/2026/06/10/el-ultimo-puente-inca-construido-hace-600-anos-que-la-unesco-reconocio-como-patrimonio-cultural-miles-participan-en-la-renovacion-cada-ano-754360",
+        "title": "La República: el último puente inca"
+       },
+       {
+        "url": "https://andina.pe/agencia/noticia-puente-qeswachaka-asi-se-realizo-impresionante-renovacion-del-ultimo-puente-inca-988705.aspx",
+        "title": "Andina: Puente Q’eswachaka"
+       }
+      ]
+     },
+     {
+      "label": "Four communities make six grass cables as thick as a thigh.",
+      "text": "Huinchiri, Chaupibanda, Choccayhua and Ccollana Quehue make six great ropes, four for the floor and two for handrails. The thigh comparison is also in print.",
+      "verdict": "holds",
+      "sources": [
+       {
+        "url": "https://www.nationalgeographic.com/travel/article/inca-grass-rope-bridge-qeswachaka-unesco",
+        "title": "National Geographic: the Qeswachaka bridge building ceremony in Peru"
+       },
+       {
+        "url": "https://ich.unesco.org/en/RL/knowledge-skills-and-rituals-related-to-the-annual-renewal-of-the-qeswachaka-bridge-00594",
+        "title": "Knowledge, skills and rituals related to the annual renewal of the Q’eswachaka bridge"
+       }
+      ]
+     }
+    ]
+   },
+   "reader": {
+    "headline": "First reader",
+    "items": [
+     {
+      "label": "Leaned in",
+      "text": "At \"I have crossed it once, badly\". Until then I was looking at a bridge from outside, and suddenly someone's two hands were on the grass ropes."
+     },
+     {
+      "label": "Drifted",
+      "text": "I stopped believing \"in 2003\", because I remembered the UNESCO listing as 2013. The run of figures had already thinned my attention, and \"60 metres\" sounded high."
+     },
+     {
+      "label": "Expecting",
+      "text": "I expected the crossing next, and what went badly. I also wanted to know why they throw a working bridge in the river every year."
+     }
+    ]
+   }
+  },
+  "panels": [
+   {
+    "quote": "I have crossed it once, badly, holding on with both hands.",
+    "art": [
+     {
+      "style": "Two Ink",
+      "file": "/and-then/two-ink.webp",
+      "alt": "Seen from behind, a person with bent knees grips the thick grass hand cables of a sagging rope bridge, high above a pale river in a deep gorge."
+     }
+    ]
+   }
+  ],
+  "story": {
+   "groups": [
+    {
+     "title": "Places",
+     "items": [
+      {
+       "name": "Q'eswachaka bridge",
+       "line": "Grass bridge across the Apurímac in Peru"
+      }
+     ]
+    },
+    {
+     "title": "People",
+     "items": [
+      {
+       "name": "Families from four communities",
+       "line": "They make the bridge's cords, ropes and cables from ichu"
+      },
+      {
+       "name": "The writer",
+       "line": "Tells the piece and has crossed the bridge once"
+      }
+     ]
+    },
+    {
+     "title": "Claims",
+     "items": [
+      {
+       "name": "The bridge is remade every year",
+       "line": "Each spring the old bridge comes down and a new one replaces it"
+      }
+     ]
+    }
+   ],
+   "events": [
+    {
+     "text": "The bridge is added to UNESCO's list of intangible cultural heritage.",
+     "quote": "It was added to UNESCO's list of intangible cultural heritage in 2003."
+    },
+    {
+     "text": "It is about 28 metres long and hangs some 60 metres above the water.",
+     "quote": "The bridge is about 28 metres long and hangs some 60 metres above the water."
+    },
+    {
+     "text": "It is made without nails or machines.",
+     "quote": "No nails are used, and no machine."
+    },
+    {
+     "text": "The new bridge is ready by the afternoon after the old one is thrown in the river.",
+     "quote": "By the next afternoon they have another."
+    }
+   ],
+   "questions": [
+    {
+     "text": "Is 2003 the right year for the UNESCO listing? The listing is usually dated 2013, and 2003 is the year of the UNESCO convention.",
+     "quote": "added to UNESCO's list of intangible cultural heritage in 2003"
+    }
+   ],
+   "guesses": []
+  },
+  "words": {
+   "about": [
+    {
+     "kind": "adjective",
+     "meaning": "on the move",
+     "like": [
+      "astir",
+      "active"
+     ]
+    },
+    {
+     "kind": "adverb",
+     "meaning": "(of quantities) imprecise but fairly close to correct",
+     "like": [
+      "approximately",
+      "close to",
+      "just about",
+      "some"
+     ]
+    }
+   ],
+   "above": [
+    {
+     "kind": "noun",
+     "meaning": "an earlier section of a written text",
+     "like": []
+    },
+    {
+     "kind": "adjective",
+     "meaning": "appearing earlier in the same text",
+     "like": [
+      "preceding"
+     ]
+    }
+   ],
+   "added": [
+    {
+     "kind": "verb",
+     "meaning": "make an addition (to); join or combine or unite with others; increase the quality, quantity, size or scope of",
+     "like": []
+    },
+    {
+     "kind": "verb",
+     "meaning": "state or say further",
+     "like": [
+      "append",
+      "supply"
+     ]
+    }
+   ],
+   "afternoon": [
+    {
+     "kind": "noun",
+     "meaning": "the part of the day between noon and evening",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "a conventional expression of greeting or farewell, used to wish someone a good afternoon",
+     "like": [
+      "good afternoon"
+     ]
+    }
+   ],
+   "another": [
+    {
+     "kind": "adjective",
+     "meaning": "any of various alternatives; some other; entity, singular, other pronoun; quantifier, singular, another",
+     "like": [
+      "some other",
+      "other"
+     ]
+    }
+   ],
+   "badly": [
+    {
+     "kind": "adverb",
+     "meaning": "to a severe or serious degree",
+     "like": [
+      "severely",
+      "gravely",
+      "seriously"
+     ]
+    },
+    {
+     "kind": "adverb",
+     "meaning": "(‘ill’ is often used as a combining form) in a poor or improper or unsatisfactory manner; not well",
+     "like": [
+      "ill",
+      "poorly"
+     ]
+    }
+   ],
+   "both": [
+    {
+     "kind": "adjective",
+     "meaning": "(used with count nouns) two considered together; the two",
+     "like": [
+      "some"
+     ]
+    }
+   ],
+   "bridge": [
+    {
+     "kind": "noun",
+     "meaning": "a structure that allows people or vehicles to cross an obstacle such as a river or canal or railway etc.",
+     "like": [
+      "span"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "a circuit consisting of two branches (4 arms arranged in a diamond configuration) across which a meter is connected",
+     "like": [
+      "bridge circuit"
+     ]
+    }
+   ],
+   "cables": [
+    {
+     "kind": "noun",
+     "meaning": "a telegram sent abroad",
+     "like": [
+      "cablegram",
+      "overseas telegram"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "a conductor for transmitting electrical or optical signals or electric power",
+     "like": [
+      "line",
+      "transmission line"
+     ]
+    }
+   ],
+   "communities": [
+    {
+     "kind": "noun",
+     "meaning": "a group of people living in a particular local area",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "a group of people having a religion, ethnic, profession, or other particular characteristic in common",
+     "like": []
+    }
+   ],
+   "cords": [
+    {
+     "kind": "noun",
+     "meaning": "cotton trousers made of corduroy cloth",
+     "like": [
+      "corduroys"
+     ]
+    }
+   ],
+   "crossed": [
+    {
+     "kind": "adjective",
+     "meaning": "placed crosswise",
+     "like": [
+      "crosstown",
+      "cross-town",
+      "decussate",
+      "intersectant"
+     ]
+    },
+    {
+     "kind": "adjective",
+     "meaning": "(of a check) marked for deposit only as indicated by having two lines drawn across it",
+     "like": []
+    }
+   ],
+   "crosses": [
+    {
+     "kind": "noun",
+     "meaning": "a long racket with a triangular frame; used in playing lacrosse",
+     "like": []
+    }
+   ],
+   "cultural": [
+    {
+     "kind": "adjective",
+     "meaning": "of or relating to the arts and manners that a group favors",
+     "like": []
+    },
+    {
+     "kind": "adjective",
+     "meaning": "denoting or deriving from or distinctive of the ways of living built up by a group of people",
+     "like": [
+      "ethnic",
+      "ethnical",
+      "social"
+     ]
+    }
+   ],
+   "down": [
+    {
+     "kind": "noun",
+     "meaning": "soft fine feathers",
+     "like": [
+      "down feather"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "(American football) a complete play to advance the football",
+     "like": []
+    }
+   ],
+   "every": [
+    {
+     "kind": "adjective",
+     "meaning": "(used of count nouns) each and all of the members of a group considered singly and without exception",
+     "like": [
+      "all"
+     ]
+    },
+    {
+     "kind": "adjective",
+     "meaning": "each and all of a series of entities or intervals as specified",
+     "like": [
+      "all"
+     ]
+    }
+   ],
+   "families": [
+    {
+     "kind": "noun",
+     "meaning": "a social unit living together",
+     "like": [
+      "household",
+      "house",
+      "home",
+      "menage"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "primary social group; parents and children",
+     "like": [
+      "family unit"
+     ]
+    }
+   ],
+   "four": [
+    {
+     "kind": "noun",
+     "meaning": "the cardinal number that is the sum of three and one",
+     "like": [
+      "4",
+      "IV",
+      "tetrad",
+      "quatern"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "a playing card or domino or die whose upward face shows four pips",
+     "like": [
+      "four-spot"
+     ]
+    }
+   ],
+   "grass": [
+    {
+     "kind": "noun",
+     "meaning": "narrow-leaved green herbage: grown as lawns; used as pasture for grazing animals; cut and dried as hay",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "a police informer who implicates many people",
+     "like": [
+      "supergrass"
+     ]
+    }
+   ],
+   "hands": [
+    {
+     "kind": "noun",
+     "meaning": "(with ‘in’) guardianship over; in divorce cases it is the right to house and care for and discipline a child",
+     "like": [
+      "custody"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "the force of workers available",
+     "like": [
+      "work force",
+      "workforce",
+      "manpower",
+      "men"
+     ]
+    }
+   ],
+   "hangs": [
+    {
+     "kind": "noun",
+     "meaning": "a special way of doing something",
+     "like": [
+      "bent",
+      "knack"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "the way a garment hangs",
+     "like": []
+    }
+   ],
+   "have": [
+    {
+     "kind": "noun",
+     "meaning": "a person who possesses great material wealth",
+     "like": [
+      "rich person",
+      "wealthy person"
+     ]
+    },
+    {
+     "kind": "verb",
+     "meaning": "have or possess, either in a concrete or an abstract sense",
+     "like": [
+      "have got",
+      "hold",
+      "feature"
+     ]
+    }
+   ],
+   "heritage": [
+    {
+     "kind": "noun",
+     "meaning": "practices that are handed down from the past by tradition",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "any attribute or immaterial possession that is inherited from ancestors",
+     "like": [
+      "inheritance"
+     ]
+    }
+   ],
+   "holding": [
+    {
+     "kind": "noun",
+     "meaning": "the act of retaining something",
+     "like": [
+      "retention",
+      "keeping"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "something owned; any tangible or intangible possession that is owned by someone",
+     "like": [
+      "property",
+      "belongings"
+     ]
+    }
+   ],
+   "intangible": [
+    {
+     "kind": "noun",
+     "meaning": "assets that are saleable though not material or physical",
+     "like": [
+      "intangible asset"
+     ]
+    },
+    {
+     "kind": "adjective",
+     "meaning": "(of especially business assets) not having physical substance or intrinsic productive value",
+     "like": []
+    }
+   ],
+   "list": [
+    {
+     "kind": "noun",
+     "meaning": "a database containing an ordered array of items (names or topics)",
+     "like": [
+      "listing"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "the property possessed by a line or surface that departs from the vertical",
+     "like": [
+      "tilt",
+      "inclination",
+      "lean",
+      "leaning"
+     ]
+    }
+   ],
+   "long": [
+    {
+     "kind": "verb",
+     "meaning": "desire strongly or persistently",
+     "like": [
+      "hanker",
+      "yearn"
+     ]
+    },
+    {
+     "kind": "adjective",
+     "meaning": "primarily temporal sense; being or indicating a relatively great or greater than average duration or passage of time or a duration as specified",
+     "like": [
+      "agelong",
+      "bimestrial",
+      "chronic",
+      "continuing"
+     ]
+    }
+   ],
+   "machine": [
+    {
+     "kind": "noun",
+     "meaning": "any mechanical or electrical device that transmits or modifies energy to perform or assist in the performance of human tasks",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "an efficient person",
+     "like": []
+    }
+   ],
+   "made": [
+    {
+     "kind": "adjective",
+     "meaning": "produced by a manufacturing process",
+     "like": [
+      "ready-made"
+     ]
+    },
+    {
+     "kind": "adjective",
+     "meaning": "(of a bed) having the sheets and blankets set in order",
+     "like": []
+    }
+   ],
+   "metres": [
+    {
+     "kind": "noun",
+     "meaning": "the basic unit of length adopted under the Systeme International d'Unites (approximately 1.094 yards)",
+     "like": [
+      "meter",
+      "m"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "(prosody) the accent in a metrical foot of verse",
+     "like": [
+      "meter",
+      "measure",
+      "beat",
+      "cadence"
+     ]
+    }
+   ],
+   "nails": [
+    {
+     "kind": "noun",
+     "meaning": "horny plate covering and protecting part of the dorsal surface of the digits",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "a thin pointed piece of metal that is hammered into materials as a fastener",
+     "like": []
+    }
+   ],
+   "next": [
+    {
+     "kind": "adjective",
+     "meaning": "immediately following in time or order",
+     "like": [
+      "following",
+      "succeeding"
+     ]
+    },
+    {
+     "kind": "adjective",
+     "meaning": "nearest in space or position; immediately adjoining without intervening space",
+     "like": [
+      "adjacent",
+      "side by side",
+      "close"
+     ]
+    }
+   ],
+   "once": [
+    {
+     "kind": "adverb",
+     "meaning": "on one occasion",
+     "like": [
+      "one time",
+      "in one case"
+     ]
+    },
+    {
+     "kind": "adverb",
+     "meaning": "as soon as",
+     "like": []
+    }
+   ],
+   "people": [
+    {
+     "kind": "noun",
+     "meaning": "(plural) any group of human beings (men or women or children) collectively",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "the body of citizens of a state or country",
+     "like": [
+      "citizenry"
+     ]
+    }
+   ],
+   "pull": [
+    {
+     "kind": "noun",
+     "meaning": "the act of pulling; applying force to move something toward or with you",
+     "like": [
+      "pulling"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "the force used in pulling",
+     "like": []
+    }
+   ],
+   "river": [
+    {
+     "kind": "noun",
+     "meaning": "a large natural stream of water (larger than a creek)",
+     "like": []
+    }
+   ],
+   "ropes": [
+    {
+     "kind": "noun",
+     "meaning": "a strong line",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "street names for flunitrazepam",
+     "like": [
+      "R-2",
+      "Mexican valium",
+      "rophy",
+      "roofy"
+     ]
+    }
+   ],
+   "some": [
+    {
+     "kind": "adjective",
+     "meaning": "(quantifier) used with either mass nouns or plural count nouns to indicate an unspecified number or quantity",
+     "like": [
+      "any",
+      "whatever",
+      "whatsoever",
+      "both"
+     ]
+    },
+    {
+     "kind": "adjective",
+     "meaning": "relatively many but unspecified in number",
+     "like": [
+      "many"
+     ]
+    }
+   ],
+   "spring": [
+    {
+     "kind": "noun",
+     "meaning": "the season of growth; spring; the beginning of spring",
+     "like": [
+      "springtime"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "a metal elastic device that returns to its shape or position when pushed or pulled or pressed",
+     "like": []
+    }
+   ],
+   "thick": [
+    {
+     "kind": "noun",
+     "meaning": "the location of something surrounded by other things",
+     "like": [
+      "midst"
+     ]
+    },
+    {
+     "kind": "adjective",
+     "meaning": "not thin; of a specific thickness or of relatively great extent from one surface to the opposite usually in the smallest of the three solid dimensions",
+     "like": [
+      "deep",
+      "deep-chested",
+      "fat",
+      "four-ply"
+     ]
+    }
+   ],
+   "thigh": [
+    {
+     "kind": "noun",
+     "meaning": "the part of the leg between the hip and the knee",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "the upper joint of the leg of a fowl",
+     "like": [
+      "second joint"
+     ]
+    }
+   ],
+   "throw": [
+    {
+     "kind": "noun",
+     "meaning": "the act of throwing (propelling something with a rapid movement of the arm and wrist)",
+     "like": []
+    },
+    {
+     "kind": "noun",
+     "meaning": "a single chance or instance",
+     "like": []
+    }
+   ],
+   "twist": [
+    {
+     "kind": "noun",
+     "meaning": "an unforeseen development",
+     "like": [
+      "turn",
+      "turn of events"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "an interpretation of a text or action",
+     "like": [
+      "construction"
+     ]
+    }
+   ],
+   "unesco": [
+    {
+     "kind": "noun",
+     "meaning": "an agency of the United Nations that promotes education and communication and the arts",
+     "like": [
+      "United Nations Educational Scientific and Cultural Organization"
+     ]
+    }
+   ],
+   "used": [
+    {
+     "kind": "adjective",
+     "meaning": "employed in accomplishing something",
+     "like": [
+      "in use",
+      "utilized",
+      "utilised",
+      "employed"
+     ]
+    },
+    {
+     "kind": "adjective",
+     "meaning": "(of persons) taken advantage of",
+     "like": [
+      "exploited",
+      "ill-used",
+      "put-upon",
+      "victimized"
+     ]
+    }
+   ],
+   "village": [
+    {
+     "kind": "noun",
+     "meaning": "a community of people smaller than a town",
+     "like": [
+      "small town",
+      "settlement"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "a settlement smaller than a town",
+     "like": [
+      "hamlet"
+     ]
+    }
+   ],
+   "water": [
+    {
+     "kind": "noun",
+     "meaning": "binary compound that occurs at room temperature as a clear colorless odorless tasteless liquid; freezes into ice below 0 degrees centigrade and boils above 100 degrees centigrade; widely used as a solvent",
+     "like": [
+      "H2O"
+     ]
+    },
+    {
+     "kind": "noun",
+     "meaning": "the part of the earth's surface covered with water (such as a river or lake or ocean)",
+     "like": [
+      "body of water"
+     ]
+    }
+   ]
+  }
+ }
+]

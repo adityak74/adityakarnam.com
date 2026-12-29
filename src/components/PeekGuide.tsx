@@ -56,7 +56,7 @@ const pick = (path: string): Hint => {
   const pool = [...(HINTS[here] || []), ...EXTRA_PAGES, ...ARTICLES].filter((h) => norm(h.to) !== here)
   return pool[Math.floor(Math.random() * pool.length)] || FALLBACKS[0]
 }
-const SKIP = ["/404", "/box-breathing", "/status", "/mcp-install", "/live"]
+const SKIP = ["/404", "/box-breathing", "/status", "/mcp-install", "/live", "/and-then"]
 
 const PeekGuide = ({ pathname }: { pathname: string }) => {
   const [open, setOpen] = React.useState(false)
