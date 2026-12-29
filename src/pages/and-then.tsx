@@ -253,7 +253,8 @@ const AndThenPage = (_props: PageProps) => (
         <P>
           There are no accounts and no analytics. When you use a lens, or the app draws a panel or reads the story, that
           passage and some of the text around it go to the model you chose, under your own account. You can turn off
-          drawing and story reading in Settings. Everything else stays in files on your Mac.
+          drawing and story reading in Settings. Everything else stays in files on your Mac, unless you turn on sync. Read
+          the full <a href="/and-then/privacy/" sx={{ color: ed.clay }}>privacy page</a>.
         </P>
       </Part>
 
