@@ -104,7 +104,9 @@ const PrivacyPage: React.FC<PageProps> = () => (
       <H2>Downloads and this website</H2>
       <P>
         The app is downloaded from GitHub, and this website is served by Cloudflare. Both see ordinary technical details of a visit, such as your
-        internet address. The website has no analytics of its own. The app does not check for updates.
+        internet address. The website has no analytics of its own. From version 0.1.2,
+        the app asks GitHub once a day whether there is a newer version. GitHub sees your internet address and the version you have, and nothing
+        about you or your writing. You can turn this off in Settings › Writing.
       </P>
 
       <H2>Deleting everything</H2>
