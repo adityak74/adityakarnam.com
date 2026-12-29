@@ -59,7 +59,7 @@ const steps: Step[] = [
   { stop: "agent", title: "Agents work in the margin.", text: "Claude Code, Codex or any MCP client can read along, leave notes and propose edits. None can write into your draft. Accept it, or don’t.", more: "They can also bring their own artwork, and answer when you ask them something from inside the app." },
   { stop: "drawer", title: "Unfinished is fine.", keys: "⌘L", text: "Your pieces are listed by the last line you wrote. Open one and the cursor is waiting right after it.", more: "Leave a line for next time, or drop in an old text file you never finished. Deleted pieces go to a trash you can put them back from." },
   { stop: "history", title: "Go back without losing anything.", keys: "⌥⌘H", text: "Snapshots to read and return to. Going back is saved too.", more: "Drafts are plain Markdown files. They sync through any cloud folder, and if two Macs disagree you keep both versions." },
-  { stop: "own", title: "And then?", text: "The last panel is always empty. This page is too. Write something." },
+  { stop: "own", title: "And then?", text: "The last panel stays empty until you mark the piece as finished. Then it closes around “The end.”" },
 ]
 
 const TALL = "@media (min-width: 1100px)"
@@ -284,7 +284,7 @@ const AndThenPage = (_props: PageProps) => (
         </P>
         <Download />
         <Small>
-          This is version 0.1.2, an early one. To back up your writing, open Settings › Sync and click Connect Google Drive. The
+          This is version 0.1.3, an early one. To back up your writing, open Settings › Sync and click Connect Google Drive. The
           app can only reach the files it makes and a folder you choose. You can also use a model that runs on your Mac, through
           Ollama; that part is experimental. Drawings sometimes get a face or a hand wrong. If something breaks,
           {` `}<TextLink href={`${REPO}/issues`}>tell me on GitHub</TextLink>.
@@ -317,7 +317,7 @@ export const Head: HeadFC = () => (
         name: "And Then",
         applicationCategory: "ProductivityApplication",
         operatingSystem: "macOS 14 or later",
-        softwareVersion: "0.1.2",
+        softwareVersion: "0.1.3",
         datePublished: "2026-12-28",
         dateModified: "2026-12-29",
         downloadUrl: DMG,
