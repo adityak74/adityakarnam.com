@@ -2,10 +2,12 @@
 import * as React from "react"
 import { jsx } from "theme-ui"
 import { Link } from "gatsby"
+import { useLocation } from "@reach/router"
 
 // Rotating highlights bar. Pauses on hover/focus; static under prefers-reduced-motion.
 type Item = { tag: string; text: string; href: string; ext?: boolean }
-const ITEMS: Item[] = [
+const ALL: Item[] = [
+  { tag: "NEW APP", text: "And Then: a free Mac writing app that listens, and draws what you wrote", href: "/and-then/" },
   { tag: "NEW GUIDE", text: "Shipping with Claude: a practical guide to releasing AI-built software with confidence", href: "/shipping-with-claude-practical-guide/" },
   { tag: "PAPER", text: "BudgetBench: memory strategy evaluation under a fixed token budget (arXiv:2609.13149)", href: "https://arxiv.org/abs/2609.13149", ext: true },
   { tag: "LIVE", text: "Search research papers right from the site, and try the tools I run", href: "/live/" },
@@ -19,6 +21,9 @@ const ITEMS: Item[] = [
 const EVERY = 5200
 
 const AnnouncementBar = () => {
+  // Never point at the page you are already on.
+  const here = useLocation().pathname.replace(/\/?$/, "/")
+  const ITEMS = ALL.filter((x) => x.href !== here)
   const [i, setI] = React.useState(0)
   const [paused, setPaused] = React.useState(false)
   const [reduce, setReduce] = React.useState(true)
@@ -30,9 +35,9 @@ const AnnouncementBar = () => {
     if (paused || reduce) return
     const t = window.setTimeout(() => setI((n) => (n + 1) % ITEMS.length), EVERY)
     return () => window.clearTimeout(t)
-  }, [i, paused, reduce])
+  }, [i, paused, reduce, ITEMS.length])
 
-  const it = ITEMS[i]
+  const it = ITEMS[i % ITEMS.length]
   const linkSx = { flex: 1, minWidth: 0, color: `secondary`, textDecoration: `none`, ":hover": { color: `heading` } } as const
   const body = (
     <span key={i} className="ann-in" sx={{ display: `block`, animation: reduce ? `none` : `ann-in .45s cubic-bezier(.2,.7,.2,1)` }}>
