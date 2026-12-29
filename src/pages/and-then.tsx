@@ -5,7 +5,7 @@ import { jsx } from "theme-ui"
 import Layout from "@lekoarts/gatsby-theme-minimal-blog/src/components/layout"
 import Seo from "@lekoarts/gatsby-theme-minimal-blog/src/components/seo"
 import { Eyebrow, TextLink, Pre, ed, Explore } from "../components/world-model/pages-systems-stack-now/editorial"
-import Simulator, { type Act, type Control } from "../components/and-then/Simulator"
+import Simulator, { type Stop, type Control } from "../components/and-then/Simulator"
 import { DMG, REPO, own } from "../components/and-then/look"
 
 type Kids = { children: React.ReactNode }
@@ -34,66 +34,86 @@ const Download = () => (
   </a>
 )
 
-type Row = { name: string; keys?: string; text: string; act?: Act }
+type Step = { stop: Stop; title: string; keys?: string; text: string; more?: string }
 
-// Every feature, in the order you would meet it. `act` runs it in the demo at the top of the page.
-const reading: Row[] = [
-  { name: "Point of view", keys: "⌘1", act: "pov", text: "The same moment through someone else’s eyes. It picks a person in the scene, and offers the others." },
-  { name: "Extend", keys: "⌘2", act: "extend", text: "Three directions it could go from here, a sentence each. Directions, not paragraphs to paste." },
-  { name: "Fact check", keys: "⌘3", act: "factcheck", text: "Goes through the claims in the passage and says which hold, which are wrong and which are unclear, with links to sources." },
-  { name: "Question", keys: "⌘4", act: "question", text: "One question that opens the scene up." },
-  { name: "First reader", keys: "⌘5", act: "reader", text: "Where someone reading it for the first time leaned in, where they drifted, and what they expected next." },
-  { name: "Ask", keys: "⌘K", act: "ask", text: "Anything else about the passage. You can ask your model, or an agent that is connected, and the reply comes back on a card." },
-  { name: "Look up a word", keys: "⌘D", act: "word", text: "A dictionary of 128,000 words with synonyms and opposites. It is inside the app and works offline." },
-  { name: "Cards that leave", keys: "⌘0", text: "A card goes away after about 25 seconds, or when you carry on typing. ⌘0 brings the last one back. Keep it in the margin, or insert it below the passage, only if you choose to." },
-]
-const drawing: Row[] = [
-  { name: "Draw a scene", keys: "⇧⌘D", act: "draw", text: "One passage becomes one panel. The caption is your own sentence, word for word. It can also draw while you write, or everything so far." },
-  { name: "Try other styles", act: "style", text: "The same scene drawn again in another of the six styles, next to the first. The people keep their looks from panel to panel." },
-  { name: "Reels", keys: "⌘R", act: "film", text: "A chapter with panels plays as a short vertical film, saved as an MP4. It ends on the empty panel." },
-  { name: "Redrawing", text: "If you rewrite a passage, its panel is marked as out of date, so you can draw it again." },
-  { name: "The light", text: "The window around the page takes a little colour from the newest panel, like a lamp in the room." },
-]
-const story: Row[] = [
-  { name: "What the page says", act: "story", text: "People, places, things and events, each tied to the sentence it came from. Click one to see that place in the draft." },
-  { name: "What it only suggests", text: "Guesses are kept apart and marked as guesses. You confirm, correct or dismiss them. What you dismiss is not offered again." },
-  { name: "Questions and clashes", text: "It keeps the questions your story has not answered, and shows two passages side by side when they disagree." },
-  { name: "Possibilities", text: "Ideas for where a person or a thread could go, only when you ask." },
-  { name: "Articles too", text: "In an article it keeps people, claims, sources and open questions instead of characters and plot." },
-]
-const writing: Row[] = [
-  { name: "Five pages", act: "page", text: "Word Processor, Exercise Book, Blue Screen, Typewriter with optional key and bell sounds, and One Bit. All in light and dark." },
-  { name: "Story, article, script, screenplay", text: "Pick one when you start. Screenplays are laid out as you type, in the Fountain format." },
-  { name: "Focus", keys: "⇧⌘F", act: "focus", text: "Only the page. Even without it, the toolbar fades while you type and comes back when you move the pointer." },
-  { name: "Every script", text: "Arabic and Hebrew run right to left. Hindi, Thai, Chinese, Japanese and Korean get fonts that suit them, and answers come back in the language you write in." },
-  { name: "Its own typeface", text: "And Then, the face these headings are set in, was drawn for the app: everyday letters with a faint memory of a broad pen." },
-  { name: "Notes to yourself", keys: "⇧⌘M", text: "Leave one in the margin next to the words it is about. Find and replace, spelling and text size are where you expect them." },
-  { name: "Accessible", text: "Labelled for VoiceOver, usable from the keyboard, and it follows Reduce Motion and Increase Contrast." },
-]
-const keeping: Row[] = [
-  { name: "The drawer", keys: "⌘L", act: "drawer", text: "Unfinished pieces are listed by the last line you wrote. Open one and the cursor is waiting right after it. You can leave a line for next time, or mark a piece as finished." },
-  { name: "Saved as you type", text: "Within a third of a second. Force-quit in the middle of a sentence and the sentence is still there." },
-  { name: "History", keys: "⌥⌘H", act: "history", text: "Snapshots you can read and go back to. Going back is itself saved, so nothing is lost." },
-  { name: "Sync", text: "Through any cloud folder, such as Google Drive, iCloud Drive or Dropbox. If two Macs disagree, you keep both versions." },
-  { name: "Bring something unfinished", text: "Drop an old text file on the window, up to 20 MB. It copes with the encodings old files come in." },
-  { name: "Plain files", text: "Drafts are Markdown and Fountain. Deleted pieces go to a trash you can put them back from." },
+// Every feature, one stop each. Scrolling to a stop makes the window do it.
+const steps: Step[] = [
+  { stop: "write", title: "You write.", text: "That is all it asks. It never finishes your sentence and never offers the next one.", more: "Saved within a third of a second. Force-quit in the middle of a sentence and the sentence is still there." },
+  { stop: "pov", title: "See it through someone else’s eyes.", keys: "⌘1", text: "The same moment, told by another person in the scene. Here, his mother.", more: "Not the person you wanted? It offers the others." },
+  { stop: "extend", title: "Three ways it could go.", keys: "⌘2", text: "A sentence each. Directions to think about, not paragraphs to paste." },
+  { stop: "factcheck", title: "Is that true?", keys: "⌘3", text: "It checks the claims in the passage and says which hold, which are wrong and which are unclear, with links to the sources." },
+  { stop: "question", title: "One good question.", keys: "⌘4", text: "The kind a friend asks when they have been listening." },
+  { stop: "reader", title: "Your first reader.", keys: "⌘5", text: "Where they leaned in, where they drifted, and what they expected next." },
+  { stop: "ask", title: "Or just ask.", keys: "⌘K", text: "Anything about the passage. Ask your model, or an agent that is connected, and the answer comes back on a card." },
+  { stop: "word", title: "The right word, offline.", keys: "⌘D", text: "A dictionary of 128,000 words, with synonyms and opposites, inside the app." },
+  { stop: "keep", title: "Then it goes away.", keys: "⌘0", text: "A card leaves by itself, or when you carry on typing. Keep it in the margin, or put it below the passage, only if you choose to.", more: "⌘0 brings the last card back. ⇧⌘M leaves a note of your own." },
+  { stop: "draw", title: "It draws what you wrote.", keys: "⇧⌘D", text: "A passage becomes a panel. The caption is your own sentence, word for word. Nothing is drawn that is not on the page.", more: "It can draw while you write. Rewrite a passage and its panel is marked, so you can draw it again. The window takes a little of its colour, like a lamp in the room." },
+  { stop: "style", title: "Six ways to see it.", text: "The same scene in ink, gouache, cut paper, cartoon, storyboard or two-colour print. The people keep their looks from panel to panel." },
+  { stop: "film", title: "Play the chapter.", keys: "⌘R", text: "The panels become a short vertical film, saved as an MP4. It ends on an empty one, because the next part is yours." },
+  { stop: "story", title: "It remembers who is in it.", keys: "⌥⌘2", text: "People, places, things and events, each tied to the sentence it came from. You never fill in a form.", more: "In an article it keeps people, claims and sources instead." },
+  { stop: "guess", title: "It knows a guess from a fact.", text: "What the page only suggests stays marked as a guess until you confirm it. What you dismiss is not offered again.", more: "It also keeps the questions you have not answered, and shows two passages side by side when they disagree." },
+  { stop: "page", title: "A page you remember.", text: "Word Processor, Exercise Book, Blue Screen, Typewriter, One Bit. Change it whenever you like, in light or dark.", more: "The typewriter can have its key and bell sounds, if you miss them." },
+  { stop: "focus", title: "Just the page.", keys: "⇧⌘F", text: "Everything else steps back. Even without Focus, the toolbar fades while you type and returns when you move the pointer." },
+  { stop: "screenplay", title: "Stories, articles, scripts, screenplays.", text: "Pick one when you start. Screenplays are kept in the Fountain format, so other screenwriting apps can open them." },
+  { stop: "scripts", title: "In every script.", text: "Arabic and Hebrew run right to left. Hindi, Thai, Chinese, Japanese and Korean get fonts that suit them. Answers come back in the language you write in.", more: "Labelled for VoiceOver, usable from the keyboard, and it follows Reduce Motion and Increase Contrast." },
+  { stop: "agent", title: "Agents work in the margin.", text: "Claude Code, Codex or any MCP client can read along, leave notes and propose edits. None can write into your draft. Accept it, or don’t.", more: "They can also bring their own artwork, and answer when you ask them something from inside the app." },
+  { stop: "drawer", title: "Unfinished is fine.", keys: "⌘L", text: "Your pieces are listed by the last line you wrote. Open one and the cursor is waiting right after it.", more: "Leave a line for next time, or drop in an old text file you never finished. Deleted pieces go to a trash you can put them back from." },
+  { stop: "history", title: "Go back without losing anything.", keys: "⌥⌘H", text: "Snapshots to read and return to. Going back is saved too.", more: "Drafts are plain Markdown files. They sync through any cloud folder, and if two Macs disagree you keep both versions." },
+  { stop: "own", title: "And then?", text: "The last panel is always empty. This page is too. Write something." },
 ]
 
-const Rows = ({ rows, run }: { rows: Row[]; run: (a: Act) => void }) => (
-  <dl sx={{ m: 0, mt: 4, borderTop: `1px solid ${ed.hairline}`, fontSize: `17px`, lineHeight: 1.55 }}>
-    {rows.map(r => (
-      <div key={r.name} sx={{ display: `grid`, gridTemplateColumns: [`1fr auto`, `230px minmax(0, 1fr) 72px`], columnGap: 3, rowGap: 1, py: `13px`, borderBottom: `1px solid ${ed.hairline}` }}>
-        <dt sx={{ fontWeight: 600 }}>{r.name}{r.keys ? <span sx={{ fontWeight: 400, color: ed.secondary, whiteSpace: `nowrap` }}>&ensp;{r.keys}</span> : null}</dt>
-        <dd sx={{ m: 0, gridColumn: [`1 / -1`, `auto`], gridRow: [2, `auto`] }}>{r.text}</dd>
-        <dd sx={{ m: 0, textAlign: `right`, gridColumn: [2, 3], gridRow: [1, `auto`] }}>
-          {r.act ? (
-            <button type="button" aria-label={`Try it: ${r.name}`} onClick={() => run(r.act!)} sx={{ font: `inherit`, border: 0, bg: `transparent`, p: 0, color: ed.clay, cursor: `pointer`, textDecoration: `underline`, textUnderlineOffset: `3px`, ":focus-visible": { outline: `3px solid ${ed.blue}`, outlineOffset: `3px` } }}>Try it</button>
-          ) : null}
-        </dd>
+const TALL = "@media (min-width: 1100px)"
+
+const Story = () => {
+  const sim = React.useRef<Control>({})
+  const box = React.useRef<HTMLDivElement>(null)
+  const win = React.useRef<HTMLDivElement>(null)
+  const [at, setAt] = React.useState(-1)
+
+  React.useEffect(() => {
+    const root = box.current!
+    let timer = 0, now = -1, frame = 0
+    const seen = new IntersectionObserver(all => all.forEach(e => {
+      if (!e.isIntersecting) return
+      const n = Number((e.target as HTMLElement).dataset.n)
+      window.clearTimeout(timer)
+      // Wait a moment, so that flying past ten stops does not start ten animations.
+      timer = window.setTimeout(() => { if (n !== now) { now = n; setAt(n); sim.current.stage?.(steps[n].stop) } }, 140)
+    }), { rootMargin: "-50% 0px -49% 0px" })
+    root.querySelectorAll("[data-n]").forEach(e => seen.observe(e))
+    // The window grows into place as you reach it.
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const grow = () => { frame = 0; const t = Math.min(1, Math.max(0, 1 - root.getBoundingClientRect().top / window.innerHeight)); if (win.current) win.current.style.transform = t < 1 ? `scale(${0.82 + 0.18 * t})` : "none" }
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(grow) }
+    if (!calm) { grow(); window.addEventListener("scroll", onScroll, { passive: true }) }
+    return () => { seen.disconnect(); window.clearTimeout(timer); cancelAnimationFrame(frame); window.removeEventListener("scroll", onScroll) }
+  }, [])
+
+  return (
+    <div ref={box} id="story" sx={{ position: `relative`, width: `var(--w)`, mt: 5, "--w": `min(760px, calc(100vw - 32px))`, marginLeft: `calc(50% - var(--w) / 2)`, [TALL]: { display: `grid`, gridTemplateColumns: `minmax(280px, 360px) minmax(0, 1fr)`, columnGap: `56px`, "--w": `min(1280px, calc(100vw - 80px))`, } }}>
+      <div sx={{ position: `sticky`, top: 0, zIndex: 2, bg: `#FAF9F6`, height: `56svh`, mb: `-56svh`, pt: `8px`, [TALL]: { gridColumn: 2, gridRow: 1, height: `100svh`, mb: 0, pt: 0, bg: `transparent`, display: `grid`, alignItems: `center` } }}>
+        <div ref={win} sx={{ minWidth: 0, transformOrigin: `50% 60%` }}><Simulator control={sim} /></div>
       </div>
-    ))}
-  </dl>
-)
+      <div sx={{ [TALL]: { gridColumn: 1, gridRow: 1 } }}>
+        {steps.map((s, n) => (
+          <div key={s.stop} data-n={n} data-on={n === at || undefined}
+            sx={{
+              minHeight: `100svh`, scrollSnapAlign: `start`, boxSizing: `border-box`, display: `flex`, flexDirection: `column`, justifyContent: `flex-start`, 
+              // Phones: the text sits in the lower part, under the pinned window.
+              pt: `calc(56svh + 18px)`,
+              [TALL]: { justifyContent: `center`, pt: 0 },
+              "@media (prefers-reduced-motion: no-preference)": { "& > *": { opacity: 0.16, transform: `translateY(14px)`, transition: `opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1)` }, "&[data-on] > *": { opacity: 1, transform: `none` } },
+            }}>
+            <h2 sx={{ fontFamily: own, fontWeight: 400, fontSize: `clamp(1.75rem, 3.6vw, 3rem)`, lineHeight: 1.08, letterSpacing: `-0.01em`, m: 0, textWrap: `balance` }}>{s.title}</h2>
+            <p sx={{ fontSize: [`17px`, `19px`], lineHeight: 1.5, m: 0, mt: [2, 3] }}>{s.text}{s.keys ? <span sx={{ color: ed.secondary, whiteSpace: `nowrap` }}>&ensp;{s.keys}</span> : null}</p>
+            {s.more ? <p sx={{ fontSize: `15px`, lineHeight: 1.5, color: ed.secondary, m: 0, mt: 2 }}>{s.more}</p> : null}
+            {s.stop === "own" ? <div sx={{ mt: 4 }}><Download /></div> : null}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 const strip: [string, string, string][] = [
   ["midnight-ink", "Midnight Ink", "A rowing boat at night in black and amber: a woman listens to a radio while her son rows"],
@@ -170,34 +190,22 @@ const Demo = () => {
   )
 }
 
-const AndThenPage = (_props: PageProps) => {
-  const sim = React.useRef<Control>({})
-  const demo = React.useRef<HTMLElement>(null)
-  // From the feature list: go up to the demo and do the thing there.
-  const run = (a: Act) => {
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    demo.current?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" })
-    demo.current?.focus({ preventScroll: true })
-    window.setTimeout(() => sim.current.run?.(a), calm ? 0 : 700)
-  }
-  return (
+const AndThenPage = (_props: PageProps) => (
   <Layout>
     <style
       dangerouslySetInnerHTML={{
-        __html: `@font-face{font-family:"And Then";src:url(/and-then/AndThen-Regular.woff2) format("woff2");font-display:swap}`,
+        __html: `@font-face{font-family:"And Then";src:url(/and-then/AndThen-Regular.woff2) format("woff2");font-display:swap}@media (prefers-reduced-motion:no-preference){html{scroll-snap-type:y proximity}}`,
       }}
     />
-    <article sx={{ maxWidth: 920, mx: `auto`, py: [4, 5], fontFamily: ed.sans, color: ed.ink }}>
-      <header>
+    <article sx={{ maxWidth: 920, mx: `auto`, pt: 0, pb: [4, 5], fontFamily: ed.sans, color: ed.ink }}>
+      <header sx={{ minHeight: `calc(100svh - 250px)`, display: `flex`, flexDirection: `column`, alignItems: `center`, justifyContent: `center`, textAlign: `center` }}>
         <Eyebrow>Mac app · Free and open source</Eyebrow>
-        <h1 sx={{ fontFamily: own, fontWeight: 400, fontSize: `clamp(4rem, 13vw, 8.5rem)`, lineHeight: 0.95, letterSpacing: `-0.01em`, m: 0, ml: `-0.03em` }}>And Then</h1>
+        <h1 sx={{ fontFamily: own, fontWeight: 400, fontSize: `clamp(4rem, min(15vw, 18svh), 11rem)`, lineHeight: 0.95, letterSpacing: `-0.01em`, m: 0 }}>And Then</h1>
         <p sx={{ fontFamily: own, fontSize: `clamp(1.35rem, 2.8vw, 1.85rem)`, lineHeight: 1.4, color: ed.secondary, mt: 3, mb: 4, maxWidth: `38ch`, textWrap: `balance` }}>
           A writing app that listens. It never finishes your sentence. It asks what happens next, and draws what you wrote.
         </p>
-        <div sx={{ display: `flex`, flexWrap: `wrap`, alignItems: `center`, gap: `0.75rem 1.5rem` }}>
+        <div sx={{ display: `flex`, flexWrap: `wrap`, alignItems: `center`, justifyContent: `center`, gap: `0.75rem 1.5rem` }}>
           <Download />
-          <a href="#try" sx={{ color: ed.clay, fontSize: `17px` }}>Try it in this page first</a>
-          <TextLink href={REPO}>Source on GitHub</TextLink>
         </div>
         <Small>
           macOS 14 or later, Apple silicon and Intel, 30 MB. macOS asks you to allow it the first
@@ -205,77 +213,30 @@ const AndThenPage = (_props: PageProps) => {
         </Small>
       </header>
 
-      {/* Wider than the text, because it is a window */}
-      <section ref={demo} id="try" tabIndex={-1} aria-label="Try And Then in this page" sx={{ mt: [4, 5], scrollMarginTop: `16px`, "&, &:focus, &:focus-visible": { outline: `none` }, width: [`100%`, `min(1120px, calc(100vw - 72px))`], ml: [0, `calc(50% - min(1120px, 100vw - 72px) / 2)`] }}>
-        <p sx={{ fontSize: `18px`, lineHeight: 1.6, m: 0, mb: 3, maxWidth: `68ch` }}>
-          This is the app, copied into the page. Three unfinished pieces are inside. Type in them, press things, break them.
-        </p>
-        <Simulator control={sim} />
+      <Story />
+
+      <Part>
         <Small>
-          The answers, drawings, reels and story notes were made by the app with Claude for these three pieces and recorded,
-          so they come faster here than in life. What you type stays in this page and is gone when you leave.
+          The window above is a copy of the app you can use: type in it, press its buttons. The answers, drawings, films and
+          story notes in it were made by the app with Claude for three sample pieces and recorded, so they come faster than in
+          life. What you type stays in this page and is gone when you leave.
         </Small>
-        <div sx={{ mt: 4, display: `flex`, flexWrap: `wrap`, alignItems: `center`, gap: `0.75rem 1.5rem` }}>
-          <Download />
-          <span sx={{ fontSize: `17px` }}>In the app it reads your own words, with your own Claude or Codex account.</span>
-        </div>
-      </section>
-
-      <Part>
-        <H2>You write. It reads along.</H2>
-        <P>
-          Most writing tools with AI race you to the end of the paragraph. This one waits. When you want a second pair of
-          eyes on the passage you are in, press a key. The answer comes on a card, and the card goes away again. Nothing
-          goes into your draft unless you put it there.
-        </P>
-        <Rows rows={reading} run={run} />
       </Part>
 
       <Part>
-        <H2>Your story, as a comic strip with one panel missing</H2>
-        <P>
-          Panels are drawn from what is on the page, never from what might come next. The last one is always empty,
-          because that one is yours.
-        </P>
+        <H2>Six drawing styles</H2>
         <Strip />
-        <Rows rows={drawing} run={run} />
       </Part>
 
       <Part>
-        <H2>It remembers who is in the story</H2>
+        <H2>For agents</H2>
         <P>
-          As you write, the app keeps track of what the piece holds. You never fill in a form. It keeps what you wrote
-          apart from what it guessed, and only you can turn a guess into a fact.
-        </P>
-        <Rows rows={story} run={run} />
-      </Part>
-
-      <Part>
-        <H2>A page you have written on before</H2>
-        <P>The app around it is quiet and modern. The page can be the one you remember, and you can change it at any time.</P>
-        <Rows rows={writing} run={run} />
-      </Part>
-
-      <Part>
-        <H2>Nothing gets lost, not even the half-finished ones</H2>
-        <Rows rows={keeping} run={run} />
-      </Part>
-
-      <Part>
-        <H2>Other agents can work in the margin</H2>
-        <P>
-          Claude Code, Codex and any other MCP client can read along, leave notes, propose edits, point at a passage, add
-          to the story as guesses and bring their own artwork. None of them needs to control your screen, and none can
-          write into the draft. A proposal waits in the margin until you accept it. <button type="button" onClick={() => run("agent")} sx={{ font: `inherit`, border: 0, bg: `transparent`, p: 0, color: ed.clay, cursor: `pointer`, textDecoration: `underline`, textUnderlineOffset: `3px` }}>Watch one do it</button>.
-        </P>
-        <P>
-          It goes the other way too: ask a connected agent something from inside the app and it answers on a card. For
-          agents that do look at the screen, Agent View puts a label on every control.
+          There are 21 MCP tools, the same tools on the command line, and hooks that run your own scripts when something
+          happens, such as a reel being ready. None of it needs control of your screen.
         </P>
         <Pre>{`claude mcp add --scope user and-then -- "/Applications/And Then.app/Contents/MacOS/andthen-mcp"`}</Pre>
         <Small>
-          There are 21 tools, a command line version of them, and hooks that run your own scripts when something happens, such as a
-          reel being ready. See the <TextLink href={`${REPO}/blob/main/docs/AGENTS-GUIDE.md`}>guide for agents</TextLink>.
+          See the <TextLink href={`${REPO}/blob/main/docs/AGENTS-GUIDE.md`}>guide for agents</TextLink>.
         </Small>
       </Part>
 
@@ -315,15 +276,14 @@ const AndThenPage = (_props: PageProps) => {
         </Small>
         <Small>
           The headings on this page are set in <span sx={{ fontFamily: own, fontSize: `1.1em`, color: ed.ink }}>And Then</span>, the
-          typeface drawn for the app. The code is under the MIT licence; the typeface and icon are not. And Then is an
+          typeface drawn for the app. The <TextLink href={REPO}>code is on GitHub</TextLink> under the MIT licence; the typeface and icon are not. And Then is an
           independent project, not made or endorsed by Anthropic, OpenAI or Apple.
         </Small>
       </section>
     </article>
     <Explore keys={["systems", "quecto", "writing"]} />
   </Layout>
-  )
-}
+)
 
 export default AndThenPage
 
