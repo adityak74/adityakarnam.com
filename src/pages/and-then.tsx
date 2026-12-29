@@ -267,7 +267,7 @@ const AndThenPage = (_props: PageProps) => (
         <Pre>{`curl -fsSL https://adityakarnam.com/and-then/install.sh | sh`}</Pre>
         <Small>
           And Then is not notarized by Apple yet, and installing it this way means macOS does not stop to ask about that. You
-          can <a href="/and-then/install.sh" sx={{ color: ed.clay }}>read the script</a> first. Run the same line again to update.
+          can <a href="/and-then/install.sh" sx={{ color: ed.clay }}>read the script</a> first. After that, the app tells you when there is a new version and updates with one click.
         </Small>
         <h3 sx={{ fontFamily: own, fontWeight: 400, fontSize: `1.45rem`, letterSpacing: 0, mt: 5, mb: 3 }}>Or with the download</h3>
 <ol sx={{ fontSize: `18px`, lineHeight: 1.7, pl: `1.3em`, mt: 0, mb: 4, maxWidth: `64ch`, "li + li": { mt: 2 } }}>
@@ -279,13 +279,14 @@ const AndThenPage = (_props: PageProps) => (
         </ol>
         <P>
           Either way, for the lenses and drawings, install <TextLink href="https://code.claude.com/docs/en/setup">Claude Code</TextLink> and
-          sign in with your own account, or choose Codex or a command of your own in Settings. Writing, snapshots and the
+          sign in with your own account, or choose Codex, a model on your Mac or a command of your own in Settings. Writing, snapshots and the
           dictionary work without any of it.
         </P>
         <Download />
         <Small>
-          This is version 0.1, an early one. Google Drive sign-in needs your own OAuth client ID, so a synced folder is the
-          simpler choice. Drawings sometimes get a face or a hand wrong. If something breaks,
+          This is version 0.1.2, an early one. To back up your writing, open Settings › Sync and click Connect Google Drive. The
+          app can only reach the files it makes and a folder you choose. You can also use a model that runs on your Mac, through
+          Ollama; that part is experimental. Drawings sometimes get a face or a hand wrong. If something breaks,
           {` `}<TextLink href={`${REPO}/issues`}>tell me on GitHub</TextLink>.
         </Small>
         <Small>
@@ -316,8 +317,9 @@ export const Head: HeadFC = () => (
         name: "And Then",
         applicationCategory: "ProductivityApplication",
         operatingSystem: "macOS 14 or later",
-        softwareVersion: "0.1.0",
+        softwareVersion: "0.1.2",
         datePublished: "2026-12-28",
+        dateModified: "2026-12-29",
         downloadUrl: DMG,
         url: "https://adityakarnam.com/and-then/",
         image: "https://adityakarnam.com/and-then/og.png",
