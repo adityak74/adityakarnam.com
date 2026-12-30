@@ -7,7 +7,7 @@ import { useLocation } from "@reach/router"
 // Rotating highlights bar. Pauses on hover/focus; static under prefers-reduced-motion.
 type Item = { tag: string; text: string; href: string; ext?: boolean }
 const ALL: Item[] = [
-  { tag: "NEW APP", text: "And Then: a free Mac writing app that listens, and draws what you wrote", href: "/and-then/" },
+  { tag: "NEW APP", text: "And Then: a free writing app for Mac and Windows that listens, and draws what you wrote", href: "/and-then/" },
   { tag: "NEW GUIDE", text: "Shipping with Claude: a practical guide to releasing AI-built software with confidence", href: "/shipping-with-claude-practical-guide/" },
   { tag: "PAPER", text: "BudgetBench: memory strategy evaluation under a fixed token budget (arXiv:2609.13149)", href: "https://arxiv.org/abs/2609.13149", ext: true },
   { tag: "LIVE", text: "Search research papers right from the site, and try the tools I run", href: "/live/" },
