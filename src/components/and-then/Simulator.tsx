@@ -2,7 +2,7 @@
 import * as React from "react"
 import { jsx } from "theme-ui"
 import raw from "./demo-data.json"
-import { DMG, own, papers, LINE } from "./look"
+import { DMG, WINDOWS, own, papers, LINE } from "./look"
 
 // A copy of the app's window that runs in the page. There is no model behind it: every answer, drawing, film and
 // story reading in demo-data.json came from the app itself, recorded for these three sample pieces.
@@ -307,6 +307,7 @@ const Simulator = ({ control }: { control: React.MutableRefObject<Control> }) =>
         {card?.lens === "word" ? `Put the cursor in a word first. This demo knows only the words of its three samples; the app has 128,000, offline.` : `These words are yours, and this demo has no AI behind it, so it can’t read them. The app can, with your own Claude or Codex account.`}
       </p>
       <a href={DMG} sx={{ ...small, display: `inline-flex`, alignItems: `center`, bg: ACCENT, color: `#fff`, textDecoration: `none`, ":hover": { bg: `#2F3AB8`, color: `#fff` } }}>Download for Mac</a>
+      <a href={WINDOWS} sx={{ ...small, display: `inline-flex`, alignItems: `center`, ml: 2, bg: ACCENT, color: `#fff`, textDecoration: `none`, ":hover": { bg: `#2F3AB8`, color: `#fff` } }}>Download for Windows</a>
       {card?.lens !== "word" ? <button type="button" onClick={() => goTo(SAMPLES[0].id)} sx={{ ...small, ml: 2 }}>Back to a sample</button> : null}
     </div>
   )

@@ -25,16 +25,17 @@ const PrivacyPage: React.FC<PageProps> = () => (
       <Link to="/and-then/" sx={{ color: ed.clay, fontSize: `15px` }}>And Then</Link>
       <h1 sx={{ fontFamily: own, fontWeight: 400, fontSize: `clamp(2.2rem, 6vw, 3.4rem)`, letterSpacing: 0, lineHeight: 1.1, mt: 3, mb: 3 }}>Privacy</h1>
       <P>
-        And Then is a writing app for the Mac, made by Aditya Karnam. I run no server for it. I cannot see your writing, your
+        And Then is a writing app for Mac and Windows, made by Aditya Karnam. I run no server for it. I cannot see your writing, your
         name or how you use the app, because none of it is sent to me. There are no accounts, no analytics and no ads.
       </P>
-      <P>This page says what the app keeps on your Mac, what leaves it, and when. Last changed on 29 December 2026.</P>
+      <P>This page says what the app keeps on your computer, what leaves it, and when. Last changed on 29 December 2026.</P>
 
-      <H2>What stays on your Mac</H2>
+      <H2>What stays on your computer</H2>
       <P>
         Your drafts, notes, drawings, films and snapshots are ordinary files in your Library folder,
-        under Application Support › And Then. The dictionary works offline. Settings are kept by macOS, and sign-in keys are kept in your
-        keychain.
+        under Application Support › And Then on a Mac, and in your local app data folder, under And Then, on Windows. The
+        dictionary works offline. Settings stay on your computer too. Sign-in keys are kept in your Mac’s keychain, or in Windows
+        Credential Manager.
       </P>
 
       <H2>What goes to the assistant you choose</H2>
@@ -47,7 +48,7 @@ const PrivacyPage: React.FC<PageProps> = () => (
           It goes to the assistant set in Settings, such as Claude or Codex, through the command line tool you installed and under your own
           account. That company’s terms and privacy policy apply to it.
         </li>
-        <li>If your assistant is a model that runs on your Mac, the text stays on your Mac.</li>
+        <li>If your assistant is a model that runs on your computer, the text stays there.</li>
         <li>
           Drawing and story reading can start by themselves when you pause. You can turn off either one in Settings › Writing.
         </li>
@@ -66,19 +67,19 @@ const PrivacyPage: React.FC<PageProps> = () => (
         </li>
         <li>
           <b>What it uses.</b> It creates, reads and updates your And Then library there, so that it is the same on each of
-          your Macs. It reads your email address to show which account is connected, and the name of the folder you chose.
+          your computers. It reads your email address to show which account is connected, and the name of the folder you chose.
         </li>
         <li>
-          <b>Where it goes.</b> Straight between your Mac and Google. The sign-in is kept in your Mac’s keychain. I never
+          <b>Where it goes.</b> Straight between your computer and Google. The sign-in is kept in your Mac’s keychain or Windows Credential Manager. I never
           receive your files, your address or your sign-in.
         </li>
         <li>
-          <b>Who else sees it.</b> Nobody, with one exception: a draft that came to this Mac through Drive is treated like any other
+          <b>Who else sees it.</b> Nobody, with one exception: a draft that came to your computer through Drive is treated like any other
           draft, so a passage goes to your assistant when you use the features above. Your Google data is not sold, not used for ads, and not used by
           And Then to train any model.
         </li>
         <li>
-          <b>How to stop.</b> Disconnect in Settings › Sync. That removes the sign-in from your Mac and asks Google to cancel
+          <b>How to stop.</b> Disconnect in Settings › Sync. That removes the sign-in from your computer and asks Google to cancel
           it. You can also remove And Then at <TextLink href="https://myaccount.google.com/connections">your Google account’s connections</TextLink>. The
           files stay in your Drive until you delete them.
         </li>
@@ -111,7 +112,8 @@ const PrivacyPage: React.FC<PageProps> = () => (
 
       <H2>Deleting everything</H2>
       <P>
-        Disconnect Google Drive if you use it, quit the app, then delete the And Then folder in Application Support and the app itself. If you synced, delete
+        Disconnect Google Drive if you use it, quit the app, then delete the And Then folder in Application Support and the app itself. On Windows, uninstall And Then, then
+        delete the And Then folder in your local app data folder (<code>%LOCALAPPDATA%</code>). If you synced, delete
         the And Then folder there as well.
       </P>
 
@@ -130,7 +132,7 @@ export default PrivacyPage
 export const Head: HeadFC = () => (
   <Seo
     title="And Then: privacy"
-    description="What the And Then writing app keeps on your Mac, what leaves it and when, and what it does with Google Drive."
+    description="What the And Then writing app keeps on your computer, what leaves it and when, and what it does with Google Drive."
     pathname="/and-then/privacy/"
     image="/and-then/og.png"
   />
