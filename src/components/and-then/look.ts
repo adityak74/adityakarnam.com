@@ -1,8 +1,7 @@
 import { ed } from "../world-model/pages-systems-stack-now/editorial"
 
 export const DMG = "https://github.com/adityak74/and-then/releases/latest/download/And-Then.dmg"
-// The Windows file name carries its version, so this names the release instead of "latest": a release for the Mac alone would break it.
-export const WINDOWS = "https://github.com/adityak74/and-then/releases/download/v0.1.4/And-Then-0.1.4-windows-x64-setup.exe"
+export const WINDOWS = "https://github.com/adityak74/and-then/releases/latest/download/And-Then-windows-x64-setup.exe"
 export const REPO = "https://github.com/adityak74/and-then"
 export const own = `"And Then", ${ed.serif}`
 export const LINE = 30
