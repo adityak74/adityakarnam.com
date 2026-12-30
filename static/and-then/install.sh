@@ -1,5 +1,5 @@
 #!/bin/sh
-# Installs And Then, a Mac writing app: https://adityakarnam.com/and-then/
+# Installs And Then, a writing app, on a Mac: https://adityakarnam.com/and-then/
 #
 #   curl -fsSL https://adityakarnam.com/and-then/install.sh | sh
 #
