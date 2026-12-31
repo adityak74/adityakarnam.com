@@ -33,9 +33,12 @@ const LENSES = [
 const LENS_TITLE: Record<string, string> = { pov: "Another point of view", extend: "Extend", factcheck: "Fact check", question: "One question", reader: "First reader", ask: "Ask" }
 
 // One stop of the scrolling page. Each sets the whole window, so stops can be reached in any order.
-export type Stop = "write" | "pov" | "extend" | "factcheck" | "question" | "reader" | "ask" | "word" | "keep" | "draw" | "style" | "film" | "story" | "guess" | "page" | "focus" | "screenplay" | "scripts" | "agent" | "drawer" | "history" | "own"
+export type Stop = "write" | "pov" | "extend" | "factcheck" | "question" | "reader" | "ask" | "word" | "keep" | "voice" | "draw" | "style" | "film" | "story" | "guess" | "page" | "focus" | "screenplay" | "scripts" | "agent" | "drawer" | "history" | "own"
 
 const SCRIPTS: Piece = { ...BLANK, id: "scripts", title: "Every script", text: "نامت القرية، وبقي مصباح واحد مضاءً.\n\nगाँव सो गया, पर एक दीया जलता रहा।\n\n村は眠ったが、灯りが一つだけ残った。\n\nThe village slept, but one lamp stayed lit." }
+
+// What a writer might say at the end of the first sample.
+const VOICE = { text: "What if his uncle took the battery out himself, and never told her?", tags: "uncle · plot" }
 
 const UI = `-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, sans-serif`
 const SMALL = "@media (max-width: 1099px)" // the window is pinned above the text, and shows one side at a time
@@ -74,6 +77,7 @@ const Simulator = ({ control }: { control: React.MutableRefObject<Control> }) =>
   const [versions, setVersions] = React.useState<Record<string, Version[]>>({})
   const [notes, setNotes] = React.useState<Record<string, Note[]>>({})
   const [open, setOpen] = React.useState(-1)
+  const [voice, setVoice] = React.useState<"" | "ready" | "talking" | "writing" | "heard" | "tagged">("") // the voice note shown at its stop
   const [show, setShow] = React.useState("")
   const [status, setStatus] = React.useState("")
   const [said, setSaid] = React.useState<Record<string, "yes" | "no">>({})
@@ -98,7 +102,7 @@ const Simulator = ({ control }: { control: React.MutableRefObject<Control> }) =>
 
   const later = (ms: number, f: () => void) => { timers.current.push(window.setTimeout(f, ms)) }
   const hush = () => {
-    timers.current.forEach(t => window.clearTimeout(t)); timers.current = []; setDrawing(""); setStatus("")
+    timers.current.forEach(t => window.clearTimeout(t)); timers.current = []; setDrawing(""); setStatus(""); setVoice("")
     const h = half.current; half.current = ""
     if (h && !theirs.current.has(h)) write(SAMPLES.find(p => p.id === h)!.text, h)
   }
@@ -222,6 +226,11 @@ const Simulator = ({ control }: { control: React.MutableRefObject<Control> }) =>
         setCard({ lens: "question", title: LENS_TITLE.question, answer: a })
         later(wait(1500), () => { setCard(null); setNotes({ [on]: [{ by: "One question", quote, text: a.items[0].text }] }); setShow(quote) })
         later(wait(2300), () => setOpen(0)); return
+      }
+      case "voice": {
+        setVoice(calm ? "tagged" : "ready"); later(60, end)
+        if (calm) return
+        later(500, () => setVoice("talking")); later(3300, () => setVoice("writing")); later(4500, () => setVoice("heard")); later(6000, () => setVoice("tagged")); return
       }
       case "draw": setDrawing("ferry:1"); later(wait(1700), () => { setDrawing(""); setDrawn({ "ferry:1": 0 }) }); return
       case "style": {
@@ -368,9 +377,10 @@ const Simulator = ({ control }: { control: React.MutableRefObject<Control> }) =>
             <div className="pg" sx={{ minWidth: 0, maxWidth: focus ? `720px` : `none`, width: `100%`, mx: `auto` }}>
               <div sx={{ position: `relative` }}>
                 <div style={{ position: "relative", borderRadius: look.radius, backgroundColor: look.page, boxShadow: look.shadow || "0 4px 16px rgba(20,20,30,.14)", overflow: "hidden" }}>
-                  <div ref={mirror} aria-hidden="true" style={{ ...typeface, backgroundImage: look.image || "none", backgroundAttachment: "local" }} sx={{ position: `absolute`, inset: 0, boxSizing: `border-box`, overflow: `hidden`, whiteSpace: `pre-wrap`, overflowWrap: `break-word`, unicodeBidi: `plaintext`, textAlign: `start`, color: `transparent` }}>{under()}</div>
+                  <div ref={mirror} aria-hidden="true" data-room={!!voice || undefined} style={{ ...typeface, backgroundImage: look.image || "none", backgroundAttachment: "local" }} sx={{ position: `absolute`, inset: 0, boxSizing: `border-box`, overflow: `hidden`, whiteSpace: `pre-wrap`, overflowWrap: `break-word`, unicodeBidi: `plaintext`, textAlign: `start`, color: `transparent`, ...ROOM }}>{under()}</div>
                   <textarea
                     ref={area}
+                    data-room={!!voice || undefined}
                     aria-label={`The draft of ${piece.title}`}
                     value={piece.text}
                     placeholder="And then?"
@@ -379,7 +389,7 @@ const Simulator = ({ control }: { control: React.MutableRefObject<Control> }) =>
                     onScroll={line}
                     spellCheck={false}
                     style={{ ...typeface, color: look.ink, caretColor: look.caret }}
-                    sx={{ position: `relative`, display: `block`, boxSizing: `border-box`, width: `100%`, height: `var(--ph)`, overflowY: engaged ? `auto` : `hidden`, resize: `none`, border: 0, m: 0, unicodeBidi: `plaintext`, textAlign: `start`, bg: `transparent`, appearance: `none`, scrollbarWidth: `none`, "::-webkit-scrollbar": { display: `none` }, "::placeholder": { color: `inherit`, opacity: 0.65 }, ":focus": { outline: `none` }, ":focus-visible": { boxShadow: `inset 0 0 0 2px ${ACCENT}` } }}
+                    sx={{ position: `relative`, display: `block`, boxSizing: `border-box`, width: `100%`, height: `var(--ph)`, overflowY: engaged ? `auto` : `hidden`, resize: `none`, border: 0, m: 0, unicodeBidi: `plaintext`, textAlign: `start`, bg: `transparent`, appearance: `none`, scrollbarWidth: `none`, "::-webkit-scrollbar": { display: `none` }, "::placeholder": { color: `inherit`, opacity: 0.65 }, ...ROOM, ":focus": { outline: `none` }, ":focus-visible": { boxShadow: `inset 0 0 0 2px ${ACCENT}` } }}
                   />
                 </div>
                 {dots.map((top, k) => top > -10 && top < (area.current?.clientHeight || 500) - 12 && order[k] !== undefined ? (
@@ -401,6 +411,26 @@ const Simulator = ({ control }: { control: React.MutableRefObject<Control> }) =>
                       <button type="button" onClick={() => drop(open)} sx={small}>{pieceNotes[open].replacement ? `Dismiss` : `Remove`}</button>
                       {pieceNotes[open].replacement ? <button type="button" onClick={() => accept(pieceNotes[open], open)} sx={{ ...small, bg: ACCENT, color: `#fff`, ":hover": { bg: `#2F3AB8` } }}>Accept</button> : null}
                     </div>
+                  </div>
+                ) : null}
+
+                {/* A voice note: being said, then stuck beside its line */}
+                {voice === "talking" ? (
+                  <div sx={{ ...cardLook, position: `absolute`, left: `50%`, bottom: [`10px`, `16px`], transform: `translateX(-50%)`, borderRadius: `999px`, py: `10px`, px: `18px`, display: `flex`, alignItems: `center`, gap: `12px`, whiteSpace: `nowrap` }}>
+                    <i aria-hidden="true" sx={{ width: `10px`, height: `10px`, borderRadius: `50%`, bg: `#C42B2B` }} />
+                    <span aria-hidden="true" sx={{ display: `flex`, alignItems: `center`, gap: `2px`, height: `22px` }}>
+                      {[7, 12, 18, 10, 15, 21, 13, 8, 16, 20, 11, 6, 14, 19, 9, 12].map((h, n) => <i key={n} style={{ height: h, animationDelay: `${(n * 137) % 600}ms` }} sx={{ width: `3px`, borderRadius: `2px`, bg: SOFT, "@media (prefers-reduced-motion: no-preference)": { animation: `atTalk .6s ease-in-out infinite alternate` } }} />)}
+                    </span>
+                    <span>Listening</span>
+                  </div>
+                ) : voice && voice !== "ready" ? (
+                  <div role="note" aria-label="Voice note" sx={{ position: `absolute`, right: [`8px`, `14px`], bottom: [`10px`, `22px`], width: [`158px`, `176px`], boxSizing: `border-box`, p: `9px 11px 10px`, bg: voice === "tagged" ? `#BFE0FA` : `#FFE680`, color: `#2B2616`, borderRadius: `3px`, transform: `rotate(1.2deg)`, boxShadow: `0 4px 12px rgba(20,20,30,.22)`, transition: `background-color .5s`, zIndex: 3 }}>
+                    <span aria-hidden="true" sx={{ display: `flex`, alignItems: `center`, gap: `8px`, fontSize: `12px` }}>
+                      <i sx={{ width: `22px`, height: `22px`, borderRadius: `50%`, bg: `#2B2616`, display: `grid`, placeItems: `center` }}><i sx={{ borderLeft: `8px solid currentColor`, borderTop: `5px solid transparent`, borderBottom: `5px solid transparent`, ml: `2px`, color: `#FFF6D0` }} /></i>
+                      <i sx={{ flex: 1, height: `3px`, borderRadius: `2px`, bg: `rgba(43,38,22,.22)` }} />0:05
+                    </span>
+                    <span sx={{ display: `block`, mt: `6px`, fontFamily: `"Bradley Hand", "Segoe Print", "Comic Sans MS", cursive`, fontSize: `15px`, lineHeight: 1.3 }}>{voice === "writing" ? <i>Writing it down…</i> : VOICE.text}</span>
+                    {voice === "tagged" ? <b sx={{ display: `block`, mt: `4px`, fontSize: `12px`, fontWeight: 600 }}>{VOICE.tags}</b> : null}
                   </div>
                 ) : null}
 
@@ -556,7 +586,7 @@ const Simulator = ({ control }: { control: React.MutableRefObject<Control> }) =>
         ) : null}
       </div>
 
-      <style dangerouslySetInnerHTML={{ __html: `@keyframes atBlink{50%{opacity:0}}@keyframes atDraw{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}@keyframes atDevelop{from{opacity:0;filter:blur(6px) saturate(.2)}to{opacity:1;filter:none}}` }} />
+      <style dangerouslySetInnerHTML={{ __html: `@keyframes atBlink{50%{opacity:0}}@keyframes atTalk{from{transform:scaleY(.3)}to{transform:scaleY(1)}}@keyframes atDraw{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}@keyframes atDevelop{from{opacity:0;filter:blur(6px) saturate(.2)}to{opacity:1;filter:none}}` }} />
     </div>
   )
 }
@@ -564,6 +594,8 @@ const Simulator = ({ control }: { control: React.MutableRefObject<Control> }) =>
 // Scrolls a box to something inside it, and never the page around it.
 const slide = (box: HTMLElement, el: HTMLElement) => { const a = box.getBoundingClientRect(), b = el.getBoundingClientRect(); box.scrollBy({ left: b.left - a.left, top: b.top - a.top }) }
 
+// The free margin a voice note is stuck in; under the text where the page is too narrow for one.
+const ROOM = { "&[data-room]": { paddingRight: `204px !important`, [SMALL]: { paddingRight: `24px !important`, paddingBottom: `156px !important` } } } as const
 const cardLook = { bg: `#FCFCFE`, borderRadius: `18px`, boxShadow: `0 0 0 1px rgba(20,20,30,.08), 0 10px 34px rgba(20,20,30,.22)`, p: `16px`, zIndex: 3, boxSizing: `border-box` } as const
 const captionLook = { mt: 2, fontSize: `15px`, lineHeight: 1.4, letterSpacing: 0, textTransform: `none`, textAlign: `left`, color: `#1E1E22` } as const
 
