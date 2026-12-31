@@ -221,7 +221,7 @@ const AndThenPage = (_props: PageProps) => (
           </a>
         </div>
         <Small>
-          macOS 14 or later, Apple silicon and Intel, 65 MB. Windows 11, 64-bit, 113 MB. Both ask you to allow it the first
+          macOS 14 or later, Apple silicon and Intel, 66 MB. Windows 11, 64-bit, 113 MB. Both ask you to allow it the first
           time: <a href="#install" sx={{ color: ed.clay }}>how to install it</a>.
         </Small>
         <p sx={{ fontSize: [`16px`, `17px`], lineHeight: 1.5, mt: 4, mb: 0, maxWidth: `52ch`, textWrap: `balance` }}>
