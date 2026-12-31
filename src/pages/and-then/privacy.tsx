@@ -28,14 +28,19 @@ const PrivacyPage: React.FC<PageProps> = () => (
         And Then is a writing app for Mac and Windows, made by Aditya Karnam. I run no server for it. I cannot see your writing, your
         name or how you use the app, because none of it is sent to me. There are no accounts, no analytics and no ads.
       </P>
-      <P>This page says what the app keeps on your computer, what leaves it, and when. Last changed on 29 December 2026.</P>
+      <P>This page says what the app keeps on your computer, what leaves it, and when. Last changed on 31 December 2026.</P>
 
       <H2>What stays on your computer</H2>
       <P>
-        Your drafts, notes, drawings, films and snapshots are ordinary files in your Library folder,
+        Your drafts, notes, voice recordings, drawings, films and snapshots are ordinary files in your Library folder,
         under Application Support › And Then on a Mac, and in your local app data folder, under And Then, on Windows. The
-        dictionary works offline. Settings stay on your computer too. Sign-in keys are kept in your Mac’s keychain, or in Windows
+        dictionary works offline, and voice notes are turned into words on your own computer. Settings stay on your computer too. Sign-in keys are kept in your Mac’s keychain, or in Windows
         Credential Manager.
+      </P>
+
+      <P>
+        The app uses the microphone only between your click and your next one, or until ten minutes are up. The recording is kept with the piece it belongs to. When you remove a voice
+        note, its recording is wiped a few seconds later.
       </P>
 
       <H2>What goes to the assistant you choose</H2>
@@ -51,6 +56,10 @@ const PrivacyPage: React.FC<PageProps> = () => (
         <li>If your assistant is a model that runs on your computer, the text stays there.</li>
         <li>
           Drawing and story reading can start by themselves when you pause. You can turn off either one in Settings › Writing.
+        </li>
+        <li>
+          When you finish a voice note, its words and the line beside it are sent to get a few tags. The recording is not. You can turn this off in
+          Settings › Writing.
         </li>
         <li>
           A fact check searches the web through your assistant. With Codex, And Then also opens the pages it cites, to
@@ -98,7 +107,7 @@ const PrivacyPage: React.FC<PageProps> = () => (
 
       <H2>Agents you connect</H2>
       <P>
-        An agent you connect to the app, such as Claude Code, can read any piece in your library, with its notes and story, and
+        An agent you connect to the app, such as Claude Code, can read any piece in your library, with its notes, the words of its voice notes and its story, and
         see a picture of the window. It cannot change your drafts. What it does with them depends on that agent. And Then connects none by itself.
       </P>
 

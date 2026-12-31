@@ -56,6 +56,7 @@ const steps: Step[] = [
   { stop: "ask", title: "Or just ask.", keys: "⌘K", text: "Anything about the passage. Ask your model, or an agent that is connected, and the answer comes back on a card." },
   { stop: "word", title: "The right word, offline.", keys: "⌘D", text: "A dictionary of 128,000 words, with synonyms and opposites, inside the app." },
   { stop: "keep", title: "Then it goes away.", keys: "⌘0", text: "A card leaves by itself, or when you carry on typing. Keep it in the margin, or put it below the passage, only if you choose to.", more: "⌘0 brings the last card back. ⇧⌘M leaves a note of your own." },
+  { stop: "voice", title: "Say it before it’s gone.", keys: "⇧⌘R", text: "Say the idea out loud. It sticks beside the line you were on, written down on your own computer, and your assistant gives it a few tags.", more: "Play it back, find it again by tag, or put it below the line. The recording is never sent to the assistant. English, Spanish, Italian and Portuguese." },
   { stop: "draw", title: "It draws what you wrote.", keys: "⇧⌘D", text: "A passage becomes a panel. The caption is your own sentence, word for word. Nothing is drawn that is not on the page.", more: "It can draw while you write. Rewrite a passage and its panel is marked, so you can draw it again. The window takes a little of its colour, like a lamp in the room." },
   { stop: "style", title: "Six ways to see it.", text: "The same scene in ink, gouache, cut paper, cartoon, storyboard or two-colour print. The people keep their looks from panel to panel." },
   { stop: "film", title: "Play the chapter.", keys: "⌘R", text: "The panels become a short vertical film, saved as an MP4. It ends on an empty one, because the next part is yours.", more: "On the Mac only, for now." },
@@ -105,7 +106,7 @@ const Story = () => {
       </div>
       <div sx={{ [TALL]: { gridColumn: 1, gridRow: 1 } }}>
         {steps.map((s, n) => (
-          <div key={s.stop} data-n={n} data-on={n === at || undefined}
+          <div key={s.stop} id={`stop-${s.stop}`} data-n={n} data-on={n === at || undefined}
             sx={{
               minHeight: `100svh`, scrollSnapAlign: `start`, boxSizing: `border-box`, display: `flex`, flexDirection: `column`, justifyContent: `flex-start`, 
               // Phones: the text sits in the lower part, under the pinned window.
@@ -220,9 +221,13 @@ const AndThenPage = (_props: PageProps) => (
           </a>
         </div>
         <Small>
-          macOS 14 or later, Apple silicon and Intel, 30 MB. Windows 11, 64-bit, 79 MB. Both ask you to allow it the first
+          macOS 14 or later, Apple silicon and Intel, 66 MB. Windows 11, 64-bit, 113 MB. Both ask you to allow it the first
           time: <a href="#install" sx={{ color: ed.clay }}>how to install it</a>.
         </Small>
+        <p sx={{ fontSize: [`16px`, `17px`], lineHeight: 1.5, mt: 4, mb: 0, maxWidth: `52ch`, textWrap: `balance` }}>
+          <b>New in 0.1.6: voice notes.</b> Say an idea out loud and it sticks beside the line you were on.
+          {` `}<a href="#stop-voice" sx={{ color: ed.clay, whiteSpace: `nowrap` }}>See how it works</a>
+        </p>
       </header>
 
       <Story />
@@ -311,7 +316,7 @@ const AndThenPage = (_props: PageProps) => (
         </P>
         <Download />
         <Small>
-          This is version 0.1.5, an early one. To back up your writing, open Settings › Sync and click Connect Google Drive. The
+          This is version 0.1.6, an early one. To back up your writing, open Settings › Sync and click Connect Google Drive. The
           app can only reach the files it makes and a folder you choose. You can also use a model that runs on your computer, through
           Ollama; that part is experimental. Drawings sometimes get a face or a hand wrong. If something breaks,
           {` `}<TextLink href={`${REPO}/issues`}>tell me on GitHub</TextLink>.
@@ -344,9 +349,9 @@ export const Head: HeadFC = () => (
         name: "And Then",
         applicationCategory: "ProductivityApplication",
         operatingSystem: "macOS 14 or later, Windows 11",
-        softwareVersion: "0.1.5",
+        softwareVersion: "0.1.6",
         datePublished: "2026-12-28",
-        dateModified: "2026-12-29",
+        dateModified: "2026-12-31",
         downloadUrl: [DMG, WINDOWS],
         url: "https://adityakarnam.com/and-then/",
         image: "https://adityakarnam.com/and-then/og.png",
