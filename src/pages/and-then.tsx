@@ -316,7 +316,7 @@ const AndThenPage = (_props: PageProps) => (
         </P>
         <Download />
         <Small>
-          This is version 0.1.6, an early one. To back up your writing, open Settings › Sync and click Connect Google Drive. The
+          This is version 0.1.7, an early one. To back up your writing, open Settings › Sync and click Connect Google Drive. The
           app can only reach the files it makes and a folder you choose. You can also use a model that runs on your computer, through
           Ollama; that part is experimental. Drawings sometimes get a face or a hand wrong. If something breaks,
           {` `}<TextLink href={`${REPO}/issues`}>tell me on GitHub</TextLink>.
@@ -349,7 +349,7 @@ export const Head: HeadFC = () => (
         name: "And Then",
         applicationCategory: "ProductivityApplication",
         operatingSystem: "macOS 14 or later, Windows 11",
-        softwareVersion: "0.1.6",
+        softwareVersion: "0.1.7",
         datePublished: "2026-12-28",
         dateModified: "2026-12-31",
         downloadUrl: [DMG, WINDOWS],
